@@ -67,7 +67,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
   <button class="go" id="start">Start ▶︎</button>
   <button class="go sec" id="howBtn">How to play</button>
   <p class="muted" id="best" style="text-align:center"></p>
-  <p class="ver">Hop Drop ver.2</p>
+  <p class="ver">Hop Drop ver.3</p>
 </div></div>
 
 <div class="ov hide" id="how"><div class="box rules">
@@ -106,7 +106,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
   <p id="overText"></p>
   <div id="resultsView">
     <h3>What you missed</h3>
-    <div class="legend"><span style="--c:#2e8b3a">caught ✓</span><span style="--c:#1f6fd6">missed (fell past)</span><span style="--c:#d92d20">wrong glass ✗</span></div>
+    <div class="legend"><span style="--c:#0f8a2e">caught ✓</span><span style="--c:#0a5fd8">missed (fell past)</span><span style="--c:#e0161e">wrong glass ✗</span><span style="--c:#a3a8b2">in this beer, didn't fall</span></div>
+    <p class="muted" style="margin-top:-4px">Every glass uses the same layout: an ingredient sits at the same height on every glass, so you can follow one line across beers.</p>
     <div class="diags" id="mistakes"></div>
   </div>
   <div id="beersView" class="hide">
@@ -323,10 +324,11 @@ function gameOver(finished){
   const key = prefs.diff; const prev = best[key]||0; if(G.score > prev){ best[key] = G.score; S.set("hopdrop-best", best); }
   $("overTitle").textContent = finished ? "Nice session! 🍻" : "Last call! 🍺";
   $("overText").innerHTML = `Score <b>${G.score}</b> (best on ${key}: ${Math.max(prev,G.score)}) · Round ${G.level} · Caught ${G.caught} · Dodged ${G.dodged} · Best streak ${G.bestStreak}`;
+  G.layout = buildLayout();
   const bad = G.glasses.filter(g=>Object.keys(g.miss).length || g.wrong.length);
   $("mistakes").innerHTML = bad.length ? bad.map(resultDiagram).join("") : `<p class="muted">Nothing missed and no wrong glasses. Perfect pouring! 🍺</p>`;
   const played = [...G.catsPlayed].map(c=>CATS[c].name).filter((v,i,a)=>a.indexOf(v)===i);
-  $("beersNote").textContent = `Lines show what fell in this game (${played.join(", ")}). Everything else in each beer is listed under its glass. Grain & yeast are typical for the style.`;
+  $("beersNote").textContent = `Lines show what fell in this game (${played.join(", ")}). Each ingredient sits at the same height on every glass, so you can follow one line across beers. Everything else in each beer is listed under its glass. Grain & yeast are typical for the style.`;
   $("beerDiags").innerHTML = G.glasses.map(beerDiagram).join("");
   $("resultsView").classList.remove("hide"); $("beersView").classList.add("hide");
   $("toggleBeers").textContent = "🍺 Show beers in this game";
@@ -335,53 +337,70 @@ function gameOver(finished){
 const escH = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let svgId = 0;
 // Glass with labelled lines. left/right: [{text, color}]. fillPct 0..1. leftInFill: put left labels inside the filled part.
-function glassSVG(o){
-  const id = "cg" + (++svgId), step = 19, n = Math.max(o.left.length, o.right.length, 4);
-  const top = 34, gh = Math.max(118, n*step + 16), bot = top + gh, gx = 128, gw = 84, b = gw*0.16, cx = gx + gw/2;
-  const fh = gh * Math.max(0, Math.min(1, o.fillPct));
-  const H = bot + (o.sub ? 30 : 12);
-  const path = `M${gx} ${top} L${gx+gw} ${top} L${gx+gw-b} ${bot} L${gx+b} ${bot} Z`;
+// ---- shared layout: one fixed slot per ingredient, same position on every glass ----
+const ST = { got:"#0f8a2e", miss:"#0a5fd8", wrong:"#e0161e", none:"#a3a8b2", info:"#3a3a40" };
+function buildLayout(){
+  const P = G.catsPlayed;
+  const leftCats = P.has("hop") ? ["hop"] : (P.has("note") ? ["note"] : []);
+  const rightCats = ["grain","abv","ibu","note"].filter(c=>P.has(c) && !leftCats.includes(c));
+  const side = cats => { const keys = []; const add = k=>{ if(!keys.includes(k)) keys.push(k); };
+    cats.forEach(c=>{ G.glasses.forEach(g=>valuesOf(g.beer,c).forEach(v=>add(c+"|"+v)));     // order = first beer, then new ones from the next beers
+                      G.glasses.forEach(g=>g.wrong.forEach(w=>{ if(w.cat===c) add(c+"|"+w.v); })); }); // decoys get their own slots too
+    return keys; };
+  return { left: side(leftCats), right: side(rightCats) };
+}
+const keyText = k => { const [c,v] = k.split("|"); return c==="abv" ? v+" ABV" : c==="note" ? ((EMOJI[v]||"")+" "+v).trim() : v; };
+function glassSVG(o){   // o: {name, color, sub, left:[{slot,text,color,strong,dash}], right:[...]}
+  const id = "cg" + (++svgId), step = 19, Lc = G.layout.left.length, Rc = G.layout.right.length;
+  const top = 34, gh = Math.max(118, Math.max(Lc, Rc)*step + 16), bot = top + gh, gx = 128, gw = 84, b = gw*0.16, cx = gx + gw/2;
+  const H = bot + (o.sub ? 30 : 12), path = `M${gx} ${top} L${gx+gw} ${top} L${gx+gw-b} ${bot} L${gx+b} ${bot} Z`;
+  const yL = i => top + (i+0.5)*gh/Math.max(Lc,1), yR = i => top + (i+0.5)*gh/Math.max(Rc,1);
+  const dark = /^#(1|2|3|4|5|6|7)/.test(o.color) || o.color==="#7b3f12";
   let s = `<svg viewBox="0 0 340 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escH(o.name)}">
     <defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs>
     <text x="170" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1d1f">${escH(o.name)}</text>
-    <path d="${path}" fill="#eef1f6"/>
-    <g clip-path="url(#${id})"><rect x="${gx}" y="${bot-fh}" width="${gw}" height="${fh}" fill="${o.color}"/>
-      ${fh>0?`<rect x="${gx}" y="${bot-fh-6}" width="${gw}" height="6" fill="#fffaf0"/>`:""}</g>
-    <path d="${path}" fill="none" stroke="#8a8f99" stroke-width="2" stroke-linejoin="round"/>`;
-  const place = (list, fromBottom, region) => list.map((_,i)=> fromBottom ? bot - (i+0.5)*region/list.length : top + (i+0.5)*region/list.length);
-  const lReg = Math.min(gh, Math.max(o.leftInFill ? fh : gh, o.left.length*step));
-  const rReg = Math.min(gh, Math.max(o.leftInFill ? gh - fh : gh, o.right.length*step));
-  const ly = place(o.left, !!o.leftInFill, lReg), ry = place(o.right, false, rReg);
-  o.left.forEach((e,i)=>{ s += `<line x1="118" y1="${ly[i]}" x2="${cx}" y2="${ly[i]}" stroke="${e.color}" stroke-width="2"/><circle cx="${cx}" cy="${ly[i]}" r="3" fill="${e.color}"/>
-    <text x="114" y="${ly[i]+4}" text-anchor="end" font-size="11.5" font-weight="600" fill="${e.color}">${escH(e.text)}</text>`; });
-  o.right.forEach((e,i)=>{ s += `<line x1="222" y1="${ry[i]}" x2="${cx}" y2="${ry[i]}" stroke="${e.color}" stroke-width="2" ${e.dash?'stroke-dasharray="4 3"':""}/><circle cx="${cx}" cy="${ry[i]}" r="3" fill="${e.color}"/>
-    <text x="226" y="${ry[i]+4}" font-size="11.5" font-weight="600" fill="${e.color}">${escH(e.text)}</text>`; });
+    <g clip-path="url(#${id})"><rect x="${gx}" y="${top}" width="${gw}" height="${gh}" fill="${o.color}"/>
+      <rect x="${gx}" y="${top}" width="${gw}" height="7" fill="#fffaf0"/>
+      <rect x="${gx+gw*0.14}" y="${top+7}" width="6" height="${gh}" fill="#fff" opacity=".22"/></g>
+    <path d="${path}" fill="none" stroke="#5d626b" stroke-width="2" stroke-linejoin="round"/>`;
+  const line = (e, y, x1, x2, anchorX, anchor) => {
+    const w = e.strong ? 3 : 1.6, halo = e.strong ? 7 : 4.5;
+    s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-width="${halo}" stroke-linecap="round" opacity="${e.strong?1:(dark?.55:.75)}"/>
+      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${e.color}" stroke-width="${w}" stroke-linecap="round" ${e.dash?'stroke-dasharray="5 3"':""}/>
+      <circle cx="${cx}" cy="${y}" r="${e.strong?5:3.2}" fill="${e.color}" stroke="#fff" stroke-width="${e.strong?2:1.2}"/>
+      <text x="${anchorX}" y="${y+4}" text-anchor="${anchor}" font-size="11.5" font-weight="${e.strong?800:500}" fill="${e.color}">${escH(e.text)}</text>`; };
+  o.left.forEach(e=>line(e, yL(e.slot), 118, cx, 114, "end"));
+  o.right.forEach(e=>line(e, yR(e.slot), 222, cx, 226, "start"));
   if(o.sub) s += `<text x="170" y="${bot+20}" text-anchor="middle" font-size="12" fill="#4a4a4f">${escH(o.sub)}</text>`;
   return s + `</svg>`;
 }
-const LBL = k => { const [c,v] = k.split("|"); return c==="abv"||c==="ibu" ? v : v; };
+function entriesFor(g, statusOf){   // every in-game slot this beer uses (+ its wrong catches), mapped to the shared layout
+  const out = {left:[], right:[]};
+  ["left","right"].forEach(sd=>G.layout[sd].forEach((k,slot)=>{
+    const [c,v] = k.split("|"); const inBeer = valuesOf(g.beer,c).includes(v);
+    const e = statusOf(k, inBeer); if(e) out[sd].push(Object.assign({slot}, e)); }));
+  return out;
+}
 function resultDiagram(g){
-  const got = Object.entries(g.got), miss = Object.entries(g.miss);
-  const nGot = got.reduce((a,[,n])=>a+n,0), nMiss = miss.reduce((a,[,n])=>a+n,0);
   const wrongBy = {}; g.wrong.forEach(w=>{ const k=w.cat+"|"+w.v; (wrongBy[k] = wrongBy[k] || {n:0, why:w.why}).n++; });
-  const left = got.map(([k,n])=>({text:`✓ ${LBL(k)}${n>1?" ×"+n:""}`, color:"#2e8b3a"}));
-  const right = miss.map(([k,n])=>({text:`${LBL(k)}${n>1?" ×"+n:""}`, color:"#1f6fd6", dash:true}))
-    .concat(Object.entries(wrongBy).map(([k,w])=>({text:`✗ ${LBL(k)}${w.n>1?" ×"+w.n:""}`, color:"#d92d20"})));
-  const pct = nGot ? Math.max(0.1, nGot/(nGot+nMiss)) : 0;
-  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, fillPct:pct, left, right, leftInFill:true,
+  const nGot = Object.values(g.got).reduce((a,n)=>a+n,0), nMiss = Object.values(g.miss).reduce((a,n)=>a+n,0);
+  const e = entriesFor(g, (k, inBeer)=>{
+    const got = g.got[k]||0, miss = g.miss[k]||0, wr = wrongBy[k];
+    if(wr) return {text:`✗ ${keyText(k)}${inBeer?" (too many)":""}${wr.n>1?" ×"+wr.n:""}`, color:ST.wrong, strong:true};
+    if(got) return {text:`✓ ${keyText(k)}${got>1?" ×"+got:""}${miss?` (+${miss} missed)`:""}`, color:ST.got, strong:true};
+    if(miss) return {text:`${keyText(k)} – missed${miss>1?" ×"+miss:""}`, color:ST.miss, strong:true, dash:true};
+    if(inBeer) return {text:keyText(k), color:ST.none};
+    return null; });
+  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, left:e.left, right:e.right,
     sub:`Caught ${nGot} · Missed ${nMiss} · Wrong ${g.wrong.length}`});
-  html += miss.map(([k])=>{ const [c,v]=k.split("|"); return `<p class="nt blue">● ${escH(v)} (${CATS[c].name}) was in ${escH(g.beer.short)}, but it fell past.</p>`; }).join("");
+  html += Object.entries(g.miss).map(([k])=>{ const [c,v]=k.split("|"); return `<p class="nt blue">● ${escH(v)} (${CATS[c].name}) was in ${escH(g.beer.short)}, but it fell past.</p>`; }).join("");
   html += Object.entries(wrongBy).map(([k,w])=>`<p class="nt red">✗ ${escH(w.why)}${/[.!)]$/.test(w.why)?"":"."}</p>`).join("");
   return html + `</div>`;
 }
 function splitGrain(list){ return {grain:list.filter(x=>!/yeast/i.test(x)), yeast:list.filter(x=>/yeast/i.test(x))}; }
 function beerDiagram(g){
-  const b = g.beer, P = G.catsPlayed, left = [], right = [];
-  if(P.has("hop")) b.hop.forEach(h=>left.push({text:h, color:"#2e8b3a"}));
-  if(P.has("grain")) b.grain.forEach(x=>right.push({text:x, color:"#8a5a1f"}));
-  if(P.has("note")) b.note.forEach(x=>right.push({text:(EMOJI[x]||"")+" "+x, color:"#c2621a"}));
-  if(!left.length && right.length > 4){ while(left.length < right.length) left.push(right.shift()); }
-  const nums = [P.has("abv") ? b.abv+"% ABV" : "", P.has("ibu") && b.ibu ? b.ibu+" IBU" : ""].filter(Boolean).join(" · ");
+  const b = g.beer, P = G.catsPlayed;
+  const e = entriesFor(g, (k, inBeer)=> inBeer ? {text:keyText(k), color:ST.info, strong:false} : null);
   const sg = splitGrain(b.grain), other = [];
   if(!P.has("hop")) other.push(`<b>Hops:</b> ${b.hop.join(", ")}`);
   if(!P.has("grain")) { other.push(`<b>Grains:</b> ${sg.grain.join(", ")}`); other.push(`<b>Yeast:</b> ${sg.yeast.join(", ")}`); }
@@ -389,7 +408,7 @@ function beerDiagram(g){
   if(!P.has("abv") || !P.has("ibu")) other.push(`<b>Numbers:</b> ${b.abv}% ABV · ${b.ibu ? b.ibu+" IBU" : "IBU not published"}`);
   if(!P.has("note")) other.push(`<b>Flavors:</b> ${b.note.join(", ")}`);
   other.push(`<b>Dry hop:</b> ${b.dh===3?"TDH (triple)":b.dh===2?"DDH (double)":"single / standard"}`);
-  return `<div class="diag">` + glassSVG({name:b.name, color:b.color, fillPct:1, left, right, sub:nums}) +
+  return `<div class="diag">` + glassSVG({name:b.name, color:b.color, left:e.left, right:e.right}) +
     `<div class="other"><b>Other ingredients</b><br>${other.join("<br>")}</div></div>`;
 }
 $("toggleBeers").onclick = ()=>{ const showing = !$("beersView").classList.contains("hide");
