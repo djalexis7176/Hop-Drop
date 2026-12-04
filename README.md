@@ -1,17 +1,20 @@
-# NPBC Hop Drop: ver.5
+# NPBC Hop Drop: ver.6
 
-**Glass points & clear glasses** (Dec 4, 2026)
+**Career mode, recipes & badges** (Dec 4, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.5
+## What's new in ver.6
 
-- Score card glasses start clear and empty, with water droplets; only what you caught fills in.
-- Caught correctly = the beer's own color, missed = blue, caught in the wrong glass = red (labels on the right).
-- Glass points: every glass is worth at least 100. Each ingredient is worth 100 ÷ the number of ingredients (2 ingredients = 50 each, 5 = 20 each); beers with more than 5 ingredients get 20 per ingredient (6 = 120).
-- Each glass shows its points plus a bar with caught / missed / wrong / empty percentages.
-- Game total at the top of the score card (for example 260 / 620 glass points), also shown in the score history.
-- Score card now shows every glass in the game, not just the ones with mistakes.
+- Optional player name on the start page, used on your score history and your name-tag badge.
+- Career levels: Employee in Training → Part-Time Shift → Full-Time Shift → Manager → Brewer → Head Brewer → Cicerone, plus Free play.
+- Employee in Training (tutor mode): letters next to the glass show what it needs (Kr, Co ×3, Ci…) and tick off as you catch them; one glass at a time, tapping another glass swaps it in; no lives lost. Train on Hops, Grain & yeast, ABV & IBU and Flavors, then you're 'ready for experience mode'.
+- Recipes have amounts: each ingredient once, except the lead dry-hop of a DDH beer (2×) or TDH beer (3×).
+- Extra pours: in Training, Part-Time and Full-Time an extra falls through the glass ('Already in!'). No effect in Training, counts as a miss above it. From Manager up the glass foams over: partial (half) credit for that ingredient and not a perfect pour.
+- Perfect pours (exact recipe) glow gold with a ⭐; over-poured glasses show foam.
+- Score card explains over-pours, e.g. 'Hop-Fu! has Citra but you put it in 3× (recipe 2×). The extra Citra could have gone into Origins Fu'.
+- Badges for each level: Name Tag, Tip Jar Coin, First Dollar Tip, Keys to the Taproom, Mash Paddle, Golden Tap Handle, and the Cicerone Gold Medal for a perfect score on all 17 house beers.
+- Career tracking: how many times you've played and completed each level, and how many of each badge you've earned (Badges screen).
 
 ## Files in this folder
 
@@ -32,7 +35,19 @@ Saved scores and settings live in your phone's browser and carry over between ve
 
 ## Version history
 
-### ver.5: Glass points & clear glasses (Dec 4, 2026)  ← current
+### ver.6: Career mode, recipes & badges (Dec 4, 2026)  ← current
+
+- Optional player name on the start page, used on your score history and your name-tag badge.
+- Career levels: Employee in Training → Part-Time Shift → Full-Time Shift → Manager → Brewer → Head Brewer → Cicerone, plus Free play.
+- Employee in Training (tutor mode): letters next to the glass show what it needs (Kr, Co ×3, Ci…) and tick off as you catch them; one glass at a time, tapping another glass swaps it in; no lives lost. Train on Hops, Grain & yeast, ABV & IBU and Flavors, then you're 'ready for experience mode'.
+- Recipes have amounts: each ingredient once, except the lead dry-hop of a DDH beer (2×) or TDH beer (3×).
+- Extra pours: in Training, Part-Time and Full-Time an extra falls through the glass ('Already in!'). No effect in Training, counts as a miss above it. From Manager up the glass foams over: partial (half) credit for that ingredient and not a perfect pour.
+- Perfect pours (exact recipe) glow gold with a ⭐; over-poured glasses show foam.
+- Score card explains over-pours, e.g. 'Hop-Fu! has Citra but you put it in 3× (recipe 2×). The extra Citra could have gone into Origins Fu'.
+- Badges for each level: Name Tag, Tip Jar Coin, First Dollar Tip, Keys to the Taproom, Mash Paddle, Golden Tap Handle, and the Cicerone Gold Medal for a perfect score on all 17 house beers.
+- Career tracking: how many times you've played and completed each level, and how many of each badge you've earned (Badges screen).
+
+### ver.5: Glass points & clear glasses (Dec 4, 2026)
 
 - Score card glasses start clear and empty, with water droplets; only what you caught fills in.
 - Caught correctly = the beer's own color, missed = blue, caught in the wrong glass = red (labels on the right).
