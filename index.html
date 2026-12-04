@@ -40,6 +40,12 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 .diag .nt.red{color:#b42318}.diag .nt.blue{color:#1f5fbf}.diag .other{font-size:13px;color:#4a4a4f;margin:6px 4px 0;line-height:1.4}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 0 10px}
 .legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.gscore{margin:2px 6px 0;font-size:13px}
+.gscore .pts{font-size:18px;font-weight:800}.gscore .of{color:#6b6b70}
+.sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid #d9dde3;margin:5px 0 4px;background:#f3f7fa}
+.sbar span{display:block;height:100%}
+.sleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#4a4a4f}
+.total{font-size:15px;margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#fffaf0;border:1px solid #f0dca0}
 .ver{font-size:12px;color:#9a9aa0;text-align:center;margin-top:8px}
 /* hero / start page (design A: Taproom Night) */
 .hero{position:fixed;inset:0;z-index:4;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#14213d;color:#fff;touch-action:pan-y;font-family:Inter,-apple-system,system-ui,sans-serif}
@@ -103,7 +109,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
   </div>
   <button class="cta" id="start">POUR A GAME</button>
   <div class="links"><button id="howBtn">How to play</button><button id="newsBtn">What's new</button><button id="scoresBtn">Scores</button></div>
-  <div class="foot"><span id="best"></span><span>Hop Drop ver.4</span></div>
+  <div class="foot"><span id="best"></span><span>Hop Drop ver.5</span></div>
 </div></div>
 
 <div class="ov hide" id="how"><div class="box rules">
@@ -125,7 +131,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 
 <div class="ov hide" id="news"><div class="box">
   <h2>What's new</h2>
-  <p class="muted">You're playing <b>Hop Drop ver.4</b>. Earlier versions are listed for reference only.</p>
+  <p class="muted">You're playing <b>Hop Drop ver.5</b>. Earlier versions are listed for reference only.</p>
   <div id="newsList"></div>
   <button class="go" id="newsClose">Close</button>
 </div></div>
@@ -163,8 +169,10 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
   <p id="overText"></p>
   <p class="muted" id="savedNote"></p>
   <div id="resultsView">
-    <h3>What you missed</h3>
-    <div class="legend"><span style="--c:#1fa64a">caught ✓ (left)</span><span style="--c:#2b7de9">missed, fell past (left)</span><span style="--c:#e5302f">wrong glass ✗ (right)</span><span style="--c:#a3a8b2">in this beer, didn't fall</span></div>
+    <h3>Score card</h3>
+    <div class="total" id="totalLine"></div>
+    <div class="legend"><span style="--c:#f2b33d">caught ✓ = beer color (left)</span><span style="--c:#2b7de9">missed, fell past = blue (left)</span><span style="--c:#e5302f">wrong glass ✗ = red (right)</span><span style="--c:#c9dbe8">never caught = clear glass</span></div>
+    <p class="muted" style="margin-top:-4px">Points: every glass is worth at least 100. Each ingredient is worth 100 ÷ the number of ingredients (2 ingredients = 50 each, 5 = 20 each). Beers with more than 5 ingredients get 20 per ingredient (6 = 120 points).</p>
     <p class="muted" style="margin-top:-4px">Every glass uses the same layout: an ingredient sits at the same height on every glass, so you can follow one line across beers.</p>
     <div class="diags" id="mistakes"></div>
   </div>
@@ -184,8 +192,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 // ---------- DATA (NPBC North Park tap list, Dec 2, 2026; grain/yeast = typical for style) ----------
 const BEERS = [{"id": "hopfu", "name": "Hop-Fu!", "short": "Hop-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.5", "ibu": 65, "hop": ["Chinook", "Simcoe", "Citra", "Amarillo", "Mosaic", "Columbus"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Pine", "Resin", "Grapefruit", "Lemon", "Stone fruit", "Floral"], "color": "#f6c043", "add": []}, {"id": "origins", "name": "Origins of Fu!", "short": "Origins Fu", "fam": "West Coast IPA", "dh": 3, "abv": "8.0", "ibu": null, "hop": ["Amarillo", "Citra", "Columbus", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Berry", "Grape", "Tropical candy", "Citrus", "Resin"], "color": "#efb52f", "add": []}, {"id": "fuexpress", "name": "Fu! Express", "short": "Fu! Express", "fam": "West Coast IPA", "dh": 3, "abv": "7.0", "ibu": 65, "hop": ["Krush", "Columbus", "Citra", "Mosaic", "Amarillo", "Simcoe", "Nectaron"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Dank", "Diesel", "Pineapple", "Melon", "Lemon", "Resin", "Watermelon"], "color": "#f3bd3a", "add": ["Pineapple Express terpenes (Abstrax BrewGas)"]}, {"id": "grandfu", "name": "Grand-Fu!", "short": "Grand-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.0", "ibu": 45, "hop": ["Columbus", "Krush", "Mosaic", "Nectaron", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Strawberry", "Mango", "Orange"], "color": "#f6c043", "add": []}, {"id": "freshie", "name": "Freshie Fresh", "short": "Freshie", "fam": "West Coast IPA", "dh": 2, "abv": "7.2", "ibu": null, "hop": ["Mosaic"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Blueberry", "Blackberry", "Grape", "Dank"], "color": "#f2c14e", "add": []}, {"id": "dance", "name": "Interpretive Dance", "short": "Int. Dance", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Nelson Sauvin", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Passion fruit", "Pineapple", "Guava", "Lime"], "color": "#f0a830", "add": []}, {"id": "geogal", "name": "TDH Geometric Galaxy", "short": "TDH Geo Gal", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Mosaic", "Galaxy", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Passion fruit", "Mango", "Orange"], "color": "#eea32b", "add": []}, {"id": "pillow", "name": "X-Raying Pillow", "short": "X-Ray Pillow", "fam": "Hazy IPA", "dh": 3, "abv": "8.4", "ibu": null, "hop": ["Mosaic", "Citra", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Orange", "Peach"], "color": "#f1ab35", "add": []}, {"id": "aroma", "name": "TDH Aroma Constrictor", "short": "Aroma Con", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Motueka", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Mango", "Pineapple", "Strawberry", "Citrus"], "color": "#f0a42a", "add": []}, {"id": "carving", "name": "Carving Is Hard", "short": "Carving", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Nugget", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Citrus", "Stone fruit", "White grape"], "color": "#eda534", "add": []}, {"id": "birdie", "name": "Birdie To Bogey", "short": "Birdie", "fam": "West Coast Pils", "dh": 1, "abv": "5.4", "ibu": 10, "hop": ["Strata", "Citra", "Mosaic"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Lime", "Berry", "Pine"], "color": "#f7de78", "add": []}, {"id": "detour", "name": "Shared Detour", "short": "Shared Detour", "fam": "West Coast Pils", "dh": 1, "abv": "5.8", "ibu": null, "hop": ["HBC 1134", "NZ-109", "Tangier", "Mosaic", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Grapefruit", "Sauv Blanc", "Tangerine", "Rose"], "color": "#f5d968", "add": []}, {"id": "restraint", "name": "A Rare Moment of Restraint", "short": "Rare Restraint", "fam": "West Coast Pils", "dh": 1, "abv": "5.5", "ibu": null, "hop": ["Columbus", "Krush", "Mosaic", "Peacharine", "Tropical Fusion", "Simcoe"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lime", "Dank", "Blueberry", "Lemongrass"], "color": "#f6dc70", "add": []}, {"id": "kolsch", "name": "NP Kolsch", "short": "NP Kolsch", "fam": "German classic", "dh": 1, "abv": "4.7", "ibu": null, "hop": ["Noble hops"], "grain": ["Pilsner Malt", "Kölsch Yeast"], "note": ["Bread", "Malt sweetness"], "color": "#f4d86a", "add": []}, {"id": "dunkel", "name": "NP Dunkel", "short": "NP Dunkel", "fam": "German classic", "dh": 1, "abv": "4.8", "ibu": 26, "hop": ["Noble hops"], "grain": ["Munich Malt", "Lager Yeast"], "note": ["Bread", "Toffee", "Walnut"], "color": "#7b3f12", "add": []}, {"id": "dublin", "name": "Dublin Phenix (nitro stout)", "short": "Dublin Phx", "fam": "Dark", "dh": 1, "abv": "4.3", "ibu": 38, "hop": ["English hops"], "grain": ["Roasted Barley", "Flaked Barley", "Irish Ale Yeast"], "note": ["Roast", "Chocolate", "Toffee"], "color": "#2a1a10", "add": ["Nitrogen beer gas (served on nitro)"]}, {"id": "darkside", "name": "Dark Side of the Fu!", "short": "Dark Side Fu", "fam": "Dark", "dh": 2, "abv": "7.8", "ibu": 65, "hop": ["Chinook", "Columbus", "Simcoe", "Mosaic", "Nectaron"], "grain": ["2-Row Pale Malt", "Dehusked Dark Malt", "American Ale Yeast"], "note": ["Citrus", "Stone fruit", "Roast"], "color": "#1f140c", "add": []}];
 const EMOJI = {"Pine": "🌲", "Resin": "🍯", "Grapefruit": "🍊", "Lemon": "🍋", "Lime": "🍈", "Orange": "🍊", "Tangerine": "🍊", "Citrus": "🍋", "Stone fruit": "🍑", "Peach": "🍑", "Floral": "🌸", "Rose": "🌹", "Berry": "🍒", "Strawberry": "🍓", "Blueberry": "🫐", "Blackberry": "🫐", "Grape": "🍇", "White grape": "🍇", "Sauv Blanc": "🥂", "Tropical candy": "🍬", "Pineapple": "🍍", "Mango": "🥭", "Melon": "🍈", "Watermelon": "🍉", "Passion fruit": "🌺", "Guava": "🍐", "Lemongrass": "🌾", "Dank": "🌿", "Diesel": "⛽", "Bread": "🍞", "Malt sweetness": "🍯", "Toffee": "🍬", "Walnut": "🌰", "Roast": "☕", "Chocolate": "🍫"};
-const VERSION = "ver.4";
-const CHANGELOG = [{"v": "ver.1", "date": "Dec 3, 2026", "title": "First release", "changes": ["Catch falling ingredients in the right North Park Beer Co. glass: tap glasses up from the rack, slide them together, tap to send them back.", "Hops, grain & yeast, ABV, IBU and flavor notes for the 17 North Park house beers.", "Cracks spill the beer and cost a life; decoys from other beers should be dodged.", "Easy / Normal / Advanced (Advanced adds the dry-hop rule: TDH 3x, DDH 2x, otherwise 1x).", "Beer presets (Fu! family, Hazies, Pils/German/dark, random, pick your own) and a level ladder.", "'Learn from the cracks' list at the end of a game."]}, {"v": "ver.2", "date": "Dec 3, 2026", "title": "Score diagrams", "changes": ["End-of-game glass diagrams: caught (green), missed (blue) and wrong-glass (red) lines with notes.", "'Show beers in this game' view listing what goes in every glass, plus other ingredients under each glass.", "'End game & see results' (pause menu) and 'Finish & see results' (round clear) so winners see results too.", "Version label on the menu."]}, {"v": "ver.3", "date": "Dec 3, 2026", "title": "Aligned diagrams", "changes": ["Every ingredient sits at the same height on every glass so you can follow one line across beers.", "Glasses drawn in each beer's own color.", "Score card shows all ingredients from the game, with gray for ones that never fell."]}, {"v": "ver.4", "date": "Dec 4, 2026", "title": "New start page, scores & what's new", "changes": ["New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.", "Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).", "End-of-game screen always opens on your score card; 'Show beers in this game' is a button.", "Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.", "Score files include player name, date and app version, ready for a future compare / compete feature.", "In-game 'What's new' page (this list) showing which version you're playing.", "README.md in each version folder."]}];
+const VERSION = "ver.5";
+const CHANGELOG = [{"v": "ver.1", "date": "Dec 3, 2026", "title": "First release", "changes": ["Catch falling ingredients in the right North Park Beer Co. glass: tap glasses up from the rack, slide them together, tap to send them back.", "Hops, grain & yeast, ABV, IBU and flavor notes for the 17 North Park house beers.", "Cracks spill the beer and cost a life; decoys from other beers should be dodged.", "Easy / Normal / Advanced (Advanced adds the dry-hop rule: TDH 3x, DDH 2x, otherwise 1x).", "Beer presets (Fu! family, Hazies, Pils/German/dark, random, pick your own) and a level ladder.", "'Learn from the cracks' list at the end of a game."]}, {"v": "ver.2", "date": "Dec 3, 2026", "title": "Score diagrams", "changes": ["End-of-game glass diagrams: caught (green), missed (blue) and wrong-glass (red) lines with notes.", "'Show beers in this game' view listing what goes in every glass, plus other ingredients under each glass.", "'End game & see results' (pause menu) and 'Finish & see results' (round clear) so winners see results too.", "Version label on the menu."]}, {"v": "ver.3", "date": "Dec 3, 2026", "title": "Aligned diagrams", "changes": ["Every ingredient sits at the same height on every glass so you can follow one line across beers.", "Glasses drawn in each beer's own color.", "Score card shows all ingredients from the game, with gray for ones that never fell."]}, {"v": "ver.4", "date": "Dec 4, 2026", "title": "New start page, scores & what's new", "changes": ["New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.", "Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).", "End-of-game screen always opens on your score card; 'Show beers in this game' is a button.", "Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.", "Score files include player name, date and app version, ready for a future compare / compete feature.", "In-game 'What's new' page (this list) showing which version you're playing.", "README.md in each version folder."]}, {"v": "ver.5", "date": "Dec 4, 2026", "title": "Glass points & clear glasses", "changes": ["Score card glasses start clear and empty, with water droplets; only what you caught fills in.", "Caught correctly = the beer's own color, missed = blue, caught in the wrong glass = red (labels on the right).", "Glass points: every glass is worth at least 100. Each ingredient is worth 100 ÷ the number of ingredients (2 ingredients = 50 each, 5 = 20 each); beers with more than 5 ingredients get 20 per ingredient (6 = 120).", "Each glass shows its points plus a bar with caught / missed / wrong / empty percentages.", "Game total at the top of the score card (for example 260 / 620 glass points), also shown in the score history.", "Score card now shows every glass in the game, not just the ones with mistakes."]}];
 const CATS = {
   hop:   {name:"Hop",         color:"#3f8f3a", icon:"🌿"},
   grain: {name:"Grain/Yeast", color:"#a0743a", icon:"🌾"},
@@ -403,9 +411,9 @@ function renderResults(rec, fromHistory){
   $("overTitle").textContent = fromHistory ? `Game from ${new Date(rec.date).toLocaleString()}` : (rec.finished ? "Nice session! 🍻" : "Last call! 🍺");
   $("overText").innerHTML = `Score <b>${rec.score}</b> (best on ${rec.diff}: ${bk}) · Round ${rec.round} · Caught ${rec.caught} · Dodged ${rec.dodged} · Best streak ${rec.bestStreak}`;
   $("savedNote").textContent = fromHistory ? `${rec.player} · ${rec.diff} · ${presetName(rec.preset)} · played on ${rec.version}` : `💾 Saved to your score history as ${rec.player}.`;
-  const bad = R.glasses.filter(g=>Object.keys(g.miss).length || g.wrong.length), good = R.glasses.filter(g=>!bad.includes(g));
-  $("mistakes").innerHTML = (bad.length ? bad.map(resultDiagram).join("") : `<p class="muted">Nothing missed and no wrong glasses. Perfect pouring! 🍺</p>`) +
-    (bad.length && good.length ? `<p class="muted" style="grid-column:1/-1">No mistakes in: ${good.map(g=>escH(g.beer.name)).join(", ")}</p>` : "");
+  const tot = scoreOf(rec);
+  $("totalLine").innerHTML = `🍺 <b>Glass points: ${tot.points} / ${tot.max}</b> (${tot.pct}%) across ${R.glasses.length} glasses`;
+  $("mistakes").innerHTML = R.glasses.map(resultDiagram).join("");
   const played = [...R.catsPlayed].map(c=>CATS[c].name).filter((v,i,a)=>a.indexOf(v)===i);
   $("beersNote").textContent = `Lines show what fell in this game (${played.join(", ")}). Each ingredient sits at the same height on every glass, so you can follow one line across beers. Everything else in each beer is listed under its glass. Grain & yeast are typical for the style.`;
   $("beerDiags").innerHTML = R.glasses.map(beerDiagram).join("");
@@ -438,10 +446,18 @@ function glassSVG(o){   // o: {name, color, sub, marks:[{slot, side, text, color
   const H = bot + (o.sub ? 30 : 12), path = `M${gx} ${top} L${gx+gw} ${top} L${gx+gw-b} ${bot} L${gx+b} ${bot} Z`;
   const s0 = top + foam, sh = (gh - foam - 4) / N, yc = i => s0 + (i+0.5)*sh;
   let s = `<svg viewBox="0 0 340 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escH(o.name)}">
-    <defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs>
+    <defs><clipPath id="${id}"><path d="${path}"/></clipPath>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef5fa"/><stop offset=".5" stop-color="#fbfdff"/><stop offset="1" stop-color="#e3edf5"/></linearGradient></defs>
     <text x="170" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1d1f">${escH(o.name)}</text>
-    <g clip-path="url(#${id})"><rect x="${gx}" y="${top}" width="${gw}" height="${gh}" fill="${o.color}"/>
-      <rect x="${gx}" y="${top}" width="${gw}" height="${foam}" fill="#fffaf0"/>`;
+    <g clip-path="url(#${id})">`;
+  if(o.clear){   // empty glass: clear with condensation droplets
+    s += `<rect x="${gx}" y="${top}" width="${gw}" height="${gh}" fill="url(#${id}w)"/>`;
+    let seed = 7; const rnd = ()=>{ seed = (seed*9301 + 49297) % 233280; return seed/233280; };
+    for(let i=0; i<Math.round(gh/9); i++){ const dx = gx + 8 + rnd()*(gw-16), dy = top + 6 + rnd()*(gh-12), r = 1.6 + rnd()*2.2;
+      s += `<ellipse cx="${dx}" cy="${dy}" rx="${r}" ry="${r*1.35}" fill="#d6e7f3" stroke="#a9c7dd" stroke-width=".7"/><circle cx="${dx-r*.35}" cy="${dy-r*.5}" r="${r*.32}" fill="#fff"/>`; }
+  } else {
+    s += `<rect x="${gx}" y="${top}" width="${gw}" height="${gh}" fill="${o.color}"/><rect x="${gx}" y="${top}" width="${gw}" height="${foam}" fill="#fffaf0"/>`;
+  }
   o.marks.filter(m=>m.band).forEach(m=>{ s += `<rect x="${gx}" y="${s0 + m.slot*sh}" width="${gw}" height="${sh}" fill="${m.band}"/>
       <rect x="${gx}" y="${s0 + m.slot*sh}" width="${gw}" height="1.2" fill="#fff" opacity=".85"/><rect x="${gx}" y="${s0 + (m.slot+1)*sh - 1.2}" width="${gw}" height="1.2" fill="#fff" opacity=".85"/>`; });
   s += `<rect x="${gx+gw*0.14}" y="${top+foam}" width="6" height="${gh}" fill="#fff" opacity=".2"/></g>
@@ -453,18 +469,41 @@ function glassSVG(o){   // o: {name, color, sub, marks:[{slot, side, text, color
   if(o.sub) s += `<text x="170" y="${bot+20}" text-anchor="middle" font-size="12" fill="#4a4a4f">${escH(o.sub)}</text>`;
   return s + `</svg>`;
 }
+// ---- Glass points. n = this beer's ingredients in the categories that fell.
+// Each ingredient = 100/n points when n <= 5 (glass worth 100), 20 points when n > 5 (glass worth 20 x n).
+function glassScore(g, cats){
+  const keys = []; ["hop","grain","abv","ibu","note"].filter(c=>cats.has(c)).forEach(c=>valuesOf(g.beer,c).forEach(v=>keys.push(c+"|"+v)));
+  const n = keys.length, per = n ? (n >= 5 ? 20 : 100/n) : 0, max = Math.round(per*n);
+  const caught = keys.filter(k=>(g.got[k]||0) > 0).length;
+  const missed = keys.filter(k=>!(g.got[k]>0) && (g.miss[k]||0) > 0).length;
+  const wrongKeys = new Set((g.wrong||[]).map(w=>w.cat+"|"+w.v)).size;
+  const wrong = Math.min(wrongKeys, Math.max(0, n - caught - missed));
+  const pc = x => n ? Math.round(100*x/n) : 0;
+  const caughtPct = pc(caught), missedPct = pc(missed), wrongPct = pc(wrong), emptyPct = Math.max(0, 100 - caughtPct - missedPct - wrongPct);
+  return { n, per, max, caught, missed, wrong, wrongKeys, points: Math.round(per*caught), caughtPct, missedPct, wrongPct, emptyPct };
+}
+function scoreOf(rec){
+  const cats = new Set(rec.catsPlayed); let points = 0, max = 0;
+  rec.glasses.forEach(x=>{ const b = beerById(x.id); if(!b) return; const s = glassScore({beer:b, got:x.got||{}, miss:x.miss||{}, wrong:x.wrong||[]}, cats); points += s.points; max += s.max; });
+  return { points, max, pct: max ? Math.round(100*points/max) : 0 };
+}
 function resultDiagram(g){
   const wrongBy = {}; g.wrong.forEach(w=>{ const k=w.cat+"|"+w.v; (wrongBy[k] = wrongBy[k] || {n:0, why:w.why}).n++; });
-  const nGot = Object.values(g.got).reduce((a,n)=>a+n,0), nMiss = Object.values(g.miss).reduce((a,n)=>a+n,0), marks = [];
+  const sc = glassScore(g, R.catsPlayed), marks = [];
   R.layout.slots.forEach((k, slot)=>{
     const [c,v] = k.split("|"), inBeer = valuesOf(g.beer,c).includes(v), got = g.got[k]||0, miss = g.miss[k]||0, wr = wrongBy[k];
     if(wr) marks.push({slot, side:"right", band:ST.wrong.band, color:ST.wrong.text, strong:true, text:`✗ ${keyText(k)}${inBeer?" (too many)":""}${wr.n>1?" ×"+wr.n:""}`});
-    else if(got) marks.push({slot, side:"left", band:ST.got.band, color:ST.got.text, strong:true, text:`✓ ${keyText(k)}${got>1?" ×"+got:""}${miss?` (+${miss} missed)`:""}`});
+    else if(got) marks.push({slot, side:"left", band:g.beer.color, color:ST.got.text, strong:true, text:`✓ ${keyText(k)}${got>1?" ×"+got:""}${miss?` (+${miss} missed)`:""}`});
     else if(miss) marks.push({slot, side:"left", band:ST.miss.band, color:ST.miss.text, strong:true, dash:true, text:`${keyText(k)}: missed${miss>1?" ×"+miss:""}`});
     else if(inBeer) marks.push({slot, side:"left", color:ST.none, text:keyText(k)});
   });
-  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, marks, sub:`Caught ${nGot} · Missed ${nMiss} · Wrong ${g.wrong.length}`});
-  html += Object.entries(g.miss).map(([k])=>{ const [c,v]=k.split("|"); return `<p class="nt blue">● ${escH(v)} (${CATS[c].name}) was in ${escH(g.beer.short)}, but it fell past.</p>`; }).join("");
+  const perTxt = sc.n ? `${sc.n} ingredient${sc.n>1?"s":""} × ${Math.round(sc.per*10)/10} pts` : "no ingredients fell";
+  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, marks, clear:true});
+  html += `<div class="gscore"><span class="pts">${sc.points}</span> <span class="of">/ ${sc.max} pts · ${perTxt}</span>
+    <div class="sbar" role="img" aria-label="Caught ${sc.caughtPct}%, missed ${sc.missedPct}%, wrong ${sc.wrongPct}%, empty ${sc.emptyPct}%">
+      <span style="width:${sc.caughtPct}%;background:${g.beer.color}"></span><span style="width:${sc.missedPct}%;background:${ST.miss.band}"></span><span style="width:${sc.wrongPct}%;background:${ST.wrong.band}"></span></div>
+    <div class="sleg"><span>✓ Caught ${sc.caughtPct}% (${sc.caught}/${sc.n})</span><span style="color:${ST.miss.text}">Missed ${sc.missedPct}%</span><span style="color:${ST.wrong.text}">Wrong ${sc.wrongPct}%</span><span>Empty ${sc.emptyPct}%</span></div></div>`;
+  html += Object.entries(g.miss).filter(([k])=>!(g.got[k]>0)).map(([k])=>{ const [c,v]=k.split("|"); return `<p class="nt blue">● ${escH(v)} (${CATS[c].name}) was in ${escH(g.beer.short)}, but it fell past.</p>`; }).join("");
   html += Object.entries(wrongBy).map(([k,w])=>`<p class="nt red">✗ ${escH(w.why)}${/[.!)]$/.test(w.why)?"":"."}</p>`).join("");
   return html + `</div>`;
 }
@@ -618,7 +657,7 @@ function openScores(){
   const hist = S.get("hopdrop-history", []);
   $("playerName").value = prefs.player || "";
   $("bestLine").textContent = ["easy","normal","advanced"].map(d=>`${d[0].toUpperCase()+d.slice(1)} ${best[d]||0}`).join(" · ");
-  $("scoreList").innerHTML = hist.length ? hist.map((r,i)=>`<div class="srow"><span class="sc">${r.score}</span>
+  $("scoreList").innerHTML = hist.length ? hist.map((r,i)=>`<div class="srow"><span class="sc">${r.score}<br><small style="font-size:11px;font-weight:600;color:#8a6d1f">${scoreOf(r).points}/${scoreOf(r).max}</small></span>
      <span class="meta"><b>${escH(r.player)}</b> · ${escH(r.diff)} · ${escH(presetName(r.preset))}<br>${new Date(r.date).toLocaleString()} · Round ${r.round} · ${r.finished?"finished":"lost"}</span>
      <button data-view="${i}">View</button><button data-del="${i}" aria-label="Delete this game">✕</button></div>`).join("")
     : `<p class="muted">No games saved yet. Finish a game and it appears here.</p>`;

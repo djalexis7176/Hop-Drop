@@ -1,18 +1,17 @@
-# NPBC Hop Drop: ver.4
+# NPBC Hop Drop: ver.5
 
-**New start page, scores & what's new** (Dec 4, 2026)
+**Glass points & clear glasses** (Dec 4, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.4
+## What's new in ver.5
 
-- New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.
-- Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).
-- End-of-game screen always opens on your score card; 'Show beers in this game' is a button.
-- Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.
-- Score files include player name, date and app version, ready for a future compare / compete feature.
-- In-game 'What's new' page (this list) showing which version you're playing.
-- README.md in each version folder.
+- Score card glasses start clear and empty, with water droplets; only what you caught fills in.
+- Caught correctly = the beer's own color, missed = blue, caught in the wrong glass = red (labels on the right).
+- Glass points: every glass is worth at least 100. Each ingredient is worth 100 ÷ the number of ingredients (2 ingredients = 50 each, 5 = 20 each); beers with more than 5 ingredients get 20 per ingredient (6 = 120).
+- Each glass shows its points plus a bar with caught / missed / wrong / empty percentages.
+- Game total at the top of the score card (for example 260 / 620 glass points), also shown in the score history.
+- Score card now shows every glass in the game, not just the ones with mistakes.
 
 ## Files in this folder
 
@@ -33,7 +32,16 @@ Saved scores and settings live in your phone's browser and carry over between ve
 
 ## Version history
 
-### ver.4: New start page, scores & what's new (Dec 4, 2026)  ← current
+### ver.5: Glass points & clear glasses (Dec 4, 2026)  ← current
+
+- Score card glasses start clear and empty, with water droplets; only what you caught fills in.
+- Caught correctly = the beer's own color, missed = blue, caught in the wrong glass = red (labels on the right).
+- Glass points: every glass is worth at least 100. Each ingredient is worth 100 ÷ the number of ingredients (2 ingredients = 50 each, 5 = 20 each); beers with more than 5 ingredients get 20 per ingredient (6 = 120).
+- Each glass shows its points plus a bar with caught / missed / wrong / empty percentages.
+- Game total at the top of the score card (for example 260 / 620 glass points), also shown in the score history.
+- Score card now shows every glass in the game, not just the ones with mistakes.
+
+### ver.4: New start page, scores & what's new (Dec 4, 2026)
 
 - New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.
 - Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).
