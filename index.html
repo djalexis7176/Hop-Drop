@@ -11,6 +11,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAFB0lEQVR4AaxWW2xUVRTd58yrM9MWhZaWqgiCVKQm0BRTWiGoqSZa0BhMbP3QaELkU0MkscWggQ+JJCQ28mFERZJaArEaDBFJTKP19VHERAwk6ofa2te8Ou3MvTP3bNe5d15tZybzYXNnZ919137vc1LZ0tNxX0+Hlr22zOBOrcngpfptz+3UXyvjS1LEioiJLSrAXIAX6WtXBaqCnsr5Et6ZBbxriWBlcfBWv9fnjs0YFfLhUzITK85KUYCX6r3V7rp7A8E7PZ5Azqoc3/EpUQEp8NAHSC7AjsaRWr9+d13dpho8G7saslZan8UO05F5PWYglHLetVyO3dLdvPbuNY0N/lXuWDiGx7dCNtU3blq7wSM9y/noAbLM6VEBE/quu2RXsAwLIadnZ+LmnCAK1gara6uJxJwRnQ6FBInytsxC4ocatbRIy6JzJpGIpC2LQ5Oh2cmQslQyrjJWRfk6S9ubRZItJpDQJaYsJspjNgxzZjZkJMyJq7Eqf5U/4Pt3LJZMGLPhMKRtu4hfYKv1khgzIHLmnMGE7Jbrx3+M3/wscmM48vdP8Ur4pPMmqexTBslMkGTLUtiIqGQYdppZirNEjwrQGYJfnJ1K5OZ167E8lTAdDmaQ8y4KYizFRw4cGBsa+vr905+/M/Dr8PDI6Q9W1t5Shu94J3uLdL2kO6PPc7ZLebymfvXFU+8+272nJlhze2MjdhRP0+qGgb6+xvr65Xyl8rbAMj9PFkVx25aWe9bdRcv+tre0dG5tJbZ3hIvb4itmgG4gf1uCp7d2Eb4y+sP3Z7qnhrdHLj+8MPpk6MtH/jrXfuO9LZdOPnpp5Ft7sxfxtabAD2aAihCfEQ3fGN/0mdA2Dk6Z6dlkFeHQ6p/QbBtH00HDSDmcUrbQyxwD3SyK4SVsBIgZbhkxhEAuRBRJ+00zrW8e1l1iFkWx1FoFBtvnAnIpVhZPz0sh3cQI4QQSQsjQgktZisrakiJJCpGpvJyKMiMA0vZWC4FATC7f1JzORu9FWQ+6AmYCz5bocBE8HraE9MA/mXEwcIlKl2dyDky8QVIZW8nonb5HyY4hcHY4Ey+PxyMkhJd07iSkW1atENI7ESWuwFbCL4Gn0CUqhWdiyiQvwR8Ro/HJqMne6LwqxS/UYwawYcK0MjGKYNNITcerhLeGPEGh6+DpRCBppGBl74h9F6jifmR2O5Eb9oeQpRO/UG8Y6ZmEj804pebRdcwglPClzHQhpxSWxMSWttK5lMCJRPKX8YDwryZfgyuwRgYaf5upWVhIVmKLk6xzRwzCtuF/L8wjc1ss0p84P7Gjn9oOxjoOp7pO+Ae+mCrPp6wfVIDOIPOMfPEh6XOJ53eL+zfKV/bI1vXymU5xrNf92DYOR+b2Pxh/YdeCR0VffUIc7ZG7Nsu2DeLgXvfWddT7gAuavW1SKcebzg849+5oublJ7Nws7qiTj7fKt4fVU+3itpXi5z9UR7NmBrzi5MXU/i732lUiadD2jaK7VR7/NL2v3dW0kq79STuacxlj8tqnLKiUgBMGfXNdkaKkSYf3YYn10nx1lQ99aKHqump6udt98x81HaUr1/j3cQbt9addmDAxXR5Thz6ycJIo322CC8I3PQPEU9R/1lpI0JFB6+iQ9eYn6rUz6eMX1Gwsw3nplPXWeTU4wv1n06PX+cJ3fOyc9cag1fex1odwtjE/20/OpwRCfGbMQHv53/F/AAAA//9QasnzAAAABklEQVQDALTNtwOPiN51AAAAAElFTkSuQmCC">
 <link rel="manifest" href="manifest.webmanifest">
 <title>NPBC Hop Drop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#14213d;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
@@ -39,35 +41,69 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 0 10px}
 .legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
 .ver{font-size:12px;color:#9a9aa0;text-align:center;margin-top:8px}
+/* hero / start page (design A: Taproom Night) */
+.hero{position:fixed;inset:0;z-index:4;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#14213d;color:#fff;touch-action:pan-y;font-family:Inter,-apple-system,system-ui,sans-serif}
+.hero .col{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.hero .art{position:relative;height:250px;background:#1b2c52;padding-top:env(safe-area-inset-top)}
+.hero .art svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+.hero .brand{padding:16px 24px 0;text-align:center}
+.hero .kick{margin:0;font-size:12px;letter-spacing:3px;color:#f6c043;font-weight:700}
+.hero h1{margin:0;font-family:'Bebas Neue',Inter,sans-serif;font-size:72px;line-height:.9;letter-spacing:2px;font-weight:400}
+.hero .tag{margin:4px 0 0;font-size:14px;color:#c9d3e6}
+.hero .card{margin:16px 20px 0;padding:14px 16px;border-radius:18px;background:#1f3060;border:1px solid #2f4579;display:flex;flex-direction:column;gap:10px}
+.hero label.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#c9d3e6}
+.hero select{appearance:none;-webkit-appearance:none;width:200px;height:44px;border-radius:12px;border:1px solid #3c5596;background:#14213d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f6c043' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 15px Inter,system-ui,sans-serif;padding:0 32px 0 12px}
+.hero .hint{margin:0;font-size:12px;color:#8fa0c4}
+.hero .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero .pick label{display:flex;gap:6px;align-items:center;font-size:13px;background:#14213d;border:1px solid #2f4579;border-radius:10px;padding:8px}
+.hero .cta{margin:16px 20px 0;height:58px;border:0;border-radius:16px;background:#f6c043;color:#14213d;font:800 20px Inter,system-ui,sans-serif;letter-spacing:1px;cursor:pointer}
+.hero .links{margin:10px 20px 0;display:flex;gap:8px}
+.hero .links button{flex:1;height:46px;border-radius:14px;border:1px solid #3c5596;background:transparent;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.hero .foot{margin-top:auto;padding:18px 20px 0;display:flex;justify-content:space-between;font-size:12px;color:#8fa0c4}
+/* what's new + scores */
+.vcard{border:1px solid #e6e0d2;border-radius:14px;padding:12px 14px;margin:10px 0;background:#fcfbf7}
+.vcard.cur{border:2px solid #e0a400;background:#fffaf0}
+.vcard h4{margin:0 0 4px;font-size:16px}.vcard ul{margin:6px 0 0;padding-left:18px;font-size:14px}.vcard li{margin:3px 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.badge.now{background:#e0a400;color:#1d1d1f}.badge.past{background:#ece8de;color:#6b6b70}
+.srow{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:9px 0;font-size:14px}
+.srow .sc{font-weight:800;font-size:18px;min-width:52px}.srow .meta{flex:1;color:#4a4a4f;line-height:1.3}
+.srow button{border:0;border-radius:10px;padding:8px 10px;background:#efebe2;font-weight:600;cursor:pointer}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}.inrow .go{flex:1;margin-top:8px}
+.namebox{width:100%;height:44px;border-radius:12px;border:1.5px solid #ddd6c6;padding:0 12px;font-size:16px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="sa" style="position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none"></div>
 
-<div class="ov" id="menu"><div class="box">
-  <h1>🍺 NPBC Hop Drop</h1>
-  <p class="muted">Catch each falling ingredient in the right North Park Beer Co. glass.</p>
-  <h3>Difficulty</h3>
-  <div class="opts" id="diff">
-    <button class="opt" data-v="easy">Easy</button><button class="opt on" data-v="normal">Normal</button><button class="opt" data-v="advanced">Advanced</button>
+<div class="hero" id="menu"><div class="col">
+  <div class="art">
+    <svg aria-hidden="true" width="390" height="250" viewBox="0 40 390 280">
+      <g fill="#4caf50"><ellipse cx="70" cy="70" rx="13" ry="18"/><ellipse cx="318" cy="100" rx="11" ry="15"/><ellipse cx="250" cy="52" rx="9" ry="12"/><ellipse cx="120" cy="148" rx="8" ry="11"/></g>
+      <g stroke="#2e7d32" stroke-width="2" fill="none"><path d="M59 66 Q70 74 81 66 M59 76 Q70 84 81 76"/><path d="M309 96 Q318 103 327 96 M309 105 Q318 112 327 105"/></g>
+      <g stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"><line x1="70" y1="30" x2="70" y2="46"/><line x1="318" y1="62" x2="318" y2="78"/><line x1="250" y1="24" x2="250" y2="36"/></g>
+      <path d="M150 150 L240 150 L228 300 Q227 312 215 312 L175 312 Q163 312 162 300 Z" fill="#f6c043"/>
+      <path d="M142 158 Q138 128 162 128 Q170 108 196 116 Q214 100 232 116 Q254 112 252 136 Q262 140 250 158 Z" fill="#fffaf0"/>
+      <rect x="168" y="168" width="7" height="128" rx="3" fill="#fff" opacity=".3"/>
+      <path d="M150 150 L240 150 L228 300 Q227 312 215 312 L175 312 Q163 312 162 300 Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+    </svg>
   </div>
-  <p class="muted" id="diffInfo"></p>
-  <h3>Which beers?</h3>
-  <div class="opts" id="preset"></div>
-  <div id="custom" class="hide" style="margin-top:8px"><p class="muted">Pick 2–6 beers:</p><div class="beers" id="beerList"></div></div>
-  <h3>Start with</h3>
-  <div class="opts" id="cats">
-    <button class="opt on" data-v="ladder">Level ladder (hops first)</button>
-    <button class="opt" data-v="hop">Hops only</button>
-    <button class="opt" data-v="note">Flavors only</button>
-    <button class="opt" data-v="numbers">ABV &amp; IBU only</button>
-    <button class="opt" data-v="all">Everything mixed</button>
+  <div class="brand">
+    <p class="kick">NORTH PARK BEER CO.</p>
+    <h1>HOP DROP</h1>
+    <p class="tag">Catch every ingredient in the right glass.</p>
   </div>
-  <button class="go" id="start">Start ▶︎</button>
-  <button class="go sec" id="howBtn">How to play</button>
-  <p class="muted" id="best" style="text-align:center"></p>
-  <p class="ver">Hop Drop ver.3</p>
+  <div class="card">
+    <label class="row">Difficulty <select id="selDiff"></select></label>
+    <p class="hint" id="diffInfo"></p>
+    <label class="row">Beers <select id="selPreset"></select></label>
+    <div id="custom" class="hide"><p class="hint" style="margin-bottom:6px">Pick 2–6 beers:</p><div class="pick" id="beerList"></div></div>
+    <label class="row">Start with <select id="selCats"></select></label>
+  </div>
+  <button class="cta" id="start">POUR A GAME</button>
+  <div class="links"><button id="howBtn">How to play</button><button id="newsBtn">What's new</button><button id="scoresBtn">Scores</button></div>
+  <div class="foot"><span id="best"></span><span>Hop Drop ver.4</span></div>
 </div></div>
 
 <div class="ov hide" id="how"><div class="box rules">
@@ -87,6 +123,27 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
   <button class="go" id="howClose">Got it</button>
 </div></div>
 
+<div class="ov hide" id="news"><div class="box">
+  <h2>What's new</h2>
+  <p class="muted">You're playing <b>Hop Drop ver.4</b>. Earlier versions are listed for reference only.</p>
+  <div id="newsList"></div>
+  <button class="go" id="newsClose">Close</button>
+</div></div>
+
+<div class="ov hide" id="scores"><div class="box">
+  <h2>💾 Scores</h2>
+  <p class="muted">Every finished game is saved on this device. Back up your history to a file, or load it on another phone.</p>
+  <h3>Player name</h3>
+  <input class="namebox" id="playerName" maxlength="24" placeholder="Your name">
+  <h3>Best scores</h3>
+  <p id="bestLine" class="muted"></p>
+  <h3>Past games</h3>
+  <div id="scoreList"></div>
+  <div class="inrow"><button class="go sec" id="exportScores">⬇︎ Save scores to file</button><label class="go sec" style="text-align:center">⬆︎ Load scores file<input type="file" id="importScores" accept=".json,application/json" class="hide"></label></div>
+  <button class="go sec" id="clearScores" style="font-size:14px">Delete all saved scores</button>
+  <button class="go" id="scoresClose">Close</button>
+</div></div>
+
 <div class="ov hide" id="pause"><div class="box" style="text-align:center">
   <h2>Paused</h2>
   <button class="go" id="resume">Resume ▶︎</button>
@@ -104,9 +161,10 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 <div class="ov hide" id="over"><div class="box wide">
   <h2 id="overTitle">Last call! 🍺</h2>
   <p id="overText"></p>
+  <p class="muted" id="savedNote"></p>
   <div id="resultsView">
     <h3>What you missed</h3>
-    <div class="legend"><span style="--c:#0f8a2e">caught ✓</span><span style="--c:#0a5fd8">missed (fell past)</span><span style="--c:#e0161e">wrong glass ✗</span><span style="--c:#a3a8b2">in this beer, didn't fall</span></div>
+    <div class="legend"><span style="--c:#1fa64a">caught ✓ (left)</span><span style="--c:#2b7de9">missed, fell past (left)</span><span style="--c:#e5302f">wrong glass ✗ (right)</span><span style="--c:#a3a8b2">in this beer, didn't fall</span></div>
     <p class="muted" style="margin-top:-4px">Every glass uses the same layout: an ingredient sits at the same height on every glass, so you can follow one line across beers.</p>
     <div class="diags" id="mistakes"></div>
   </div>
@@ -116,7 +174,9 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
     <div class="diags" id="beerDiags"></div>
   </div>
   <button class="go" id="toggleBeers">🍺 Show beers in this game</button>
+  <button class="go sec hide" id="backScores">← Back to scores</button>
   <button class="go sec" id="again">Play again</button>
+  <button class="go sec" id="overScores">💾 Score history</button>
   <button class="go sec" id="toMenu">Menu</button>
 </div></div>
 
@@ -124,6 +184,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 // ---------- DATA (NPBC North Park tap list, Dec 2, 2026; grain/yeast = typical for style) ----------
 const BEERS = [{"id": "hopfu", "name": "Hop-Fu!", "short": "Hop-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.5", "ibu": 65, "hop": ["Chinook", "Simcoe", "Citra", "Amarillo", "Mosaic", "Columbus"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Pine", "Resin", "Grapefruit", "Lemon", "Stone fruit", "Floral"], "color": "#f6c043", "add": []}, {"id": "origins", "name": "Origins of Fu!", "short": "Origins Fu", "fam": "West Coast IPA", "dh": 3, "abv": "8.0", "ibu": null, "hop": ["Amarillo", "Citra", "Columbus", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Berry", "Grape", "Tropical candy", "Citrus", "Resin"], "color": "#efb52f", "add": []}, {"id": "fuexpress", "name": "Fu! Express", "short": "Fu! Express", "fam": "West Coast IPA", "dh": 3, "abv": "7.0", "ibu": 65, "hop": ["Krush", "Columbus", "Citra", "Mosaic", "Amarillo", "Simcoe", "Nectaron"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Dank", "Diesel", "Pineapple", "Melon", "Lemon", "Resin", "Watermelon"], "color": "#f3bd3a", "add": ["Pineapple Express terpenes (Abstrax BrewGas)"]}, {"id": "grandfu", "name": "Grand-Fu!", "short": "Grand-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.0", "ibu": 45, "hop": ["Columbus", "Krush", "Mosaic", "Nectaron", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Strawberry", "Mango", "Orange"], "color": "#f6c043", "add": []}, {"id": "freshie", "name": "Freshie Fresh", "short": "Freshie", "fam": "West Coast IPA", "dh": 2, "abv": "7.2", "ibu": null, "hop": ["Mosaic"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Blueberry", "Blackberry", "Grape", "Dank"], "color": "#f2c14e", "add": []}, {"id": "dance", "name": "Interpretive Dance", "short": "Int. Dance", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Nelson Sauvin", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Passion fruit", "Pineapple", "Guava", "Lime"], "color": "#f0a830", "add": []}, {"id": "geogal", "name": "TDH Geometric Galaxy", "short": "TDH Geo Gal", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Mosaic", "Galaxy", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Passion fruit", "Mango", "Orange"], "color": "#eea32b", "add": []}, {"id": "pillow", "name": "X-Raying Pillow", "short": "X-Ray Pillow", "fam": "Hazy IPA", "dh": 3, "abv": "8.4", "ibu": null, "hop": ["Mosaic", "Citra", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Orange", "Peach"], "color": "#f1ab35", "add": []}, {"id": "aroma", "name": "TDH Aroma Constrictor", "short": "Aroma Con", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Motueka", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Mango", "Pineapple", "Strawberry", "Citrus"], "color": "#f0a42a", "add": []}, {"id": "carving", "name": "Carving Is Hard", "short": "Carving", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Nugget", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Citrus", "Stone fruit", "White grape"], "color": "#eda534", "add": []}, {"id": "birdie", "name": "Birdie To Bogey", "short": "Birdie", "fam": "West Coast Pils", "dh": 1, "abv": "5.4", "ibu": 10, "hop": ["Strata", "Citra", "Mosaic"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Lime", "Berry", "Pine"], "color": "#f7de78", "add": []}, {"id": "detour", "name": "Shared Detour", "short": "Shared Detour", "fam": "West Coast Pils", "dh": 1, "abv": "5.8", "ibu": null, "hop": ["HBC 1134", "NZ-109", "Tangier", "Mosaic", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Grapefruit", "Sauv Blanc", "Tangerine", "Rose"], "color": "#f5d968", "add": []}, {"id": "restraint", "name": "A Rare Moment of Restraint", "short": "Rare Restraint", "fam": "West Coast Pils", "dh": 1, "abv": "5.5", "ibu": null, "hop": ["Columbus", "Krush", "Mosaic", "Peacharine", "Tropical Fusion", "Simcoe"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lime", "Dank", "Blueberry", "Lemongrass"], "color": "#f6dc70", "add": []}, {"id": "kolsch", "name": "NP Kolsch", "short": "NP Kolsch", "fam": "German classic", "dh": 1, "abv": "4.7", "ibu": null, "hop": ["Noble hops"], "grain": ["Pilsner Malt", "Kölsch Yeast"], "note": ["Bread", "Malt sweetness"], "color": "#f4d86a", "add": []}, {"id": "dunkel", "name": "NP Dunkel", "short": "NP Dunkel", "fam": "German classic", "dh": 1, "abv": "4.8", "ibu": 26, "hop": ["Noble hops"], "grain": ["Munich Malt", "Lager Yeast"], "note": ["Bread", "Toffee", "Walnut"], "color": "#7b3f12", "add": []}, {"id": "dublin", "name": "Dublin Phenix (nitro stout)", "short": "Dublin Phx", "fam": "Dark", "dh": 1, "abv": "4.3", "ibu": 38, "hop": ["English hops"], "grain": ["Roasted Barley", "Flaked Barley", "Irish Ale Yeast"], "note": ["Roast", "Chocolate", "Toffee"], "color": "#2a1a10", "add": ["Nitrogen beer gas (served on nitro)"]}, {"id": "darkside", "name": "Dark Side of the Fu!", "short": "Dark Side Fu", "fam": "Dark", "dh": 2, "abv": "7.8", "ibu": 65, "hop": ["Chinook", "Columbus", "Simcoe", "Mosaic", "Nectaron"], "grain": ["2-Row Pale Malt", "Dehusked Dark Malt", "American Ale Yeast"], "note": ["Citrus", "Stone fruit", "Roast"], "color": "#1f140c", "add": []}];
 const EMOJI = {"Pine": "🌲", "Resin": "🍯", "Grapefruit": "🍊", "Lemon": "🍋", "Lime": "🍈", "Orange": "🍊", "Tangerine": "🍊", "Citrus": "🍋", "Stone fruit": "🍑", "Peach": "🍑", "Floral": "🌸", "Rose": "🌹", "Berry": "🍒", "Strawberry": "🍓", "Blueberry": "🫐", "Blackberry": "🫐", "Grape": "🍇", "White grape": "🍇", "Sauv Blanc": "🥂", "Tropical candy": "🍬", "Pineapple": "🍍", "Mango": "🥭", "Melon": "🍈", "Watermelon": "🍉", "Passion fruit": "🌺", "Guava": "🍐", "Lemongrass": "🌾", "Dank": "🌿", "Diesel": "⛽", "Bread": "🍞", "Malt sweetness": "🍯", "Toffee": "🍬", "Walnut": "🌰", "Roast": "☕", "Chocolate": "🍫"};
+const VERSION = "ver.4";
+const CHANGELOG = [{"v": "ver.1", "date": "Dec 3, 2026", "title": "First release", "changes": ["Catch falling ingredients in the right North Park Beer Co. glass: tap glasses up from the rack, slide them together, tap to send them back.", "Hops, grain & yeast, ABV, IBU and flavor notes for the 17 North Park house beers.", "Cracks spill the beer and cost a life; decoys from other beers should be dodged.", "Easy / Normal / Advanced (Advanced adds the dry-hop rule: TDH 3x, DDH 2x, otherwise 1x).", "Beer presets (Fu! family, Hazies, Pils/German/dark, random, pick your own) and a level ladder.", "'Learn from the cracks' list at the end of a game."]}, {"v": "ver.2", "date": "Dec 3, 2026", "title": "Score diagrams", "changes": ["End-of-game glass diagrams: caught (green), missed (blue) and wrong-glass (red) lines with notes.", "'Show beers in this game' view listing what goes in every glass, plus other ingredients under each glass.", "'End game & see results' (pause menu) and 'Finish & see results' (round clear) so winners see results too.", "Version label on the menu."]}, {"v": "ver.3", "date": "Dec 3, 2026", "title": "Aligned diagrams", "changes": ["Every ingredient sits at the same height on every glass so you can follow one line across beers.", "Glasses drawn in each beer's own color.", "Score card shows all ingredients from the game, with gray for ones that never fell."]}, {"v": "ver.4", "date": "Dec 4, 2026", "title": "New start page, scores & what's new", "changes": ["New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.", "Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).", "End-of-game screen always opens on your score card; 'Show beers in this game' is a button.", "Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.", "Score files include player name, date and app version, ready for a future compare / compete feature.", "In-game 'What's new' page (this list) showing which version you're playing.", "README.md in each version folder."]}];
 const CATS = {
   hop:   {name:"Hop",         color:"#3f8f3a", icon:"🌿"},
   grain: {name:"Grain/Yeast", color:"#a0743a", icon:"🌾"},
@@ -322,85 +384,95 @@ function roundClear(){
 function gameOver(finished){
   running = false;
   const key = prefs.diff; const prev = best[key]||0; if(G.score > prev){ best[key] = G.score; S.set("hopdrop-best", best); }
-  $("overTitle").textContent = finished ? "Nice session! 🍻" : "Last call! 🍺";
-  $("overText").innerHTML = `Score <b>${G.score}</b> (best on ${key}: ${Math.max(prev,G.score)}) · Round ${G.level} · Caught ${G.caught} · Dodged ${G.dodged} · Best streak ${G.bestStreak}`;
-  G.layout = buildLayout();
-  const bad = G.glasses.filter(g=>Object.keys(g.miss).length || g.wrong.length);
-  $("mistakes").innerHTML = bad.length ? bad.map(resultDiagram).join("") : `<p class="muted">Nothing missed and no wrong glasses. Perfect pouring! 🍺</p>`;
-  const played = [...G.catsPlayed].map(c=>CATS[c].name).filter((v,i,a)=>a.indexOf(v)===i);
+  // One record per game. Shaped for a future "compare / compete" feature: schema, player, app version, unique id.
+  const rec = { schema:1, app:"hop-drop", version:VERSION, id: Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    player: prefs.player || "Player", date: new Date().toISOString(), finished: !!finished,
+    diff: prefs.diff, preset: prefs.preset, cats: prefs.cats, score: G.score, round: G.level, lives: Math.max(0,G.lives),
+    caught: G.caught, dodged: G.dodged, cracks: G.cracks, bestStreak: G.bestStreak, catsPlayed: [...G.catsPlayed],
+    glasses: G.glasses.map(g=>({ id:g.beer.id, got:g.got, miss:g.miss, wrong:g.wrong })) };
+  const hist = S.get("hopdrop-history", []); hist.unshift(rec); S.set("hopdrop-history", hist.slice(0, 300));
+  renderResults(rec, false);
+}
+// Render the score card for any record (just played, or opened from the score history)
+let R = null;
+function renderResults(rec, fromHistory){
+  R = { glasses: rec.glasses.map(x=>({ beer: beerById(x.id), got:x.got||{}, miss:x.miss||{}, wrong:x.wrong||[] })).filter(g=>g.beer),
+        catsPlayed: new Set(rec.catsPlayed) };
+  R.layout = buildLayout();
+  const bk = best[rec.diff] || rec.score;
+  $("overTitle").textContent = fromHistory ? `Game from ${new Date(rec.date).toLocaleString()}` : (rec.finished ? "Nice session! 🍻" : "Last call! 🍺");
+  $("overText").innerHTML = `Score <b>${rec.score}</b> (best on ${rec.diff}: ${bk}) · Round ${rec.round} · Caught ${rec.caught} · Dodged ${rec.dodged} · Best streak ${rec.bestStreak}`;
+  $("savedNote").textContent = fromHistory ? `${rec.player} · ${rec.diff} · ${presetName(rec.preset)} · played on ${rec.version}` : `💾 Saved to your score history as ${rec.player}.`;
+  const bad = R.glasses.filter(g=>Object.keys(g.miss).length || g.wrong.length), good = R.glasses.filter(g=>!bad.includes(g));
+  $("mistakes").innerHTML = (bad.length ? bad.map(resultDiagram).join("") : `<p class="muted">Nothing missed and no wrong glasses. Perfect pouring! 🍺</p>`) +
+    (bad.length && good.length ? `<p class="muted" style="grid-column:1/-1">No mistakes in: ${good.map(g=>escH(g.beer.name)).join(", ")}</p>` : "");
+  const played = [...R.catsPlayed].map(c=>CATS[c].name).filter((v,i,a)=>a.indexOf(v)===i);
   $("beersNote").textContent = `Lines show what fell in this game (${played.join(", ")}). Each ingredient sits at the same height on every glass, so you can follow one line across beers. Everything else in each beer is listed under its glass. Grain & yeast are typical for the style.`;
-  $("beerDiags").innerHTML = G.glasses.map(beerDiagram).join("");
+  $("beerDiags").innerHTML = R.glasses.map(beerDiagram).join("");
+  // ALWAYS open on the score card, scrolled to the top
   $("resultsView").classList.remove("hide"); $("beersView").classList.add("hide");
   $("toggleBeers").textContent = "🍺 Show beers in this game";
-  $("over").classList.remove("hide"); $("over").scrollTop = 0;
+  $("backScores").classList.toggle("hide", !fromHistory);
+  $("over").classList.remove("hide"); scrollTopOver();
 }
+function scrollTopOver(){ $("over").scrollTop = 0; const b = $("over").querySelector(".box"); if(b) b.scrollTop = 0; }
+function presetName(id){ const p = PRESETS.find(x=>x[0]===id); return p ? p[1] : id; }
 const escH = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let svgId = 0;
-// Glass with labelled lines. left/right: [{text, color}]. fillPct 0..1. leftInFill: put left labels inside the filled part.
-// ---- shared layout: one fixed slot per ingredient, same position on every glass ----
-const ST = { got:"#0f8a2e", miss:"#0a5fd8", wrong:"#e0161e", none:"#a3a8b2", info:"#3a3a40" };
+// Scoring colors: bands inside the glass + matching label text (chosen to stand apart from beer colors)
+const ST = { got:{band:"#1fa64a", text:"#0f7a32"}, miss:{band:"#2b7de9", text:"#0a56c2"}, wrong:{band:"#e5302f", text:"#c3161c"}, none:"#8f949e", info:"#3a3a40" };
+// ONE shared list of slots for every glass in the game: same ingredient = same height on every glass
 function buildLayout(){
-  const P = G.catsPlayed;
-  const leftCats = P.has("hop") ? ["hop"] : (P.has("note") ? ["note"] : []);
-  const rightCats = ["grain","abv","ibu","note"].filter(c=>P.has(c) && !leftCats.includes(c));
-  const side = cats => { const keys = []; const add = k=>{ if(!keys.includes(k)) keys.push(k); };
-    cats.forEach(c=>{ G.glasses.forEach(g=>valuesOf(g.beer,c).forEach(v=>add(c+"|"+v)));     // order = first beer, then new ones from the next beers
-                      G.glasses.forEach(g=>g.wrong.forEach(w=>{ if(w.cat===c) add(c+"|"+w.v); })); }); // decoys get their own slots too
-    return keys; };
-  return { left: side(leftCats), right: side(rightCats) };
+  const P = R.catsPlayed, slots = [], add = k=>{ if(!slots.includes(k)) slots.push(k); };
+  ["hop","grain","abv","ibu","note"].filter(c=>P.has(c)).forEach(c=>{
+    R.glasses.forEach(g=>valuesOf(g.beer,c).forEach(v=>add(c+"|"+v)));            // first beer's order, then new ones
+    R.glasses.forEach(g=>g.wrong.forEach(w=>{ if(w.cat===c) add(c+"|"+w.v); }));    // wrong catches / decoys get a slot too
+  });
+  return { slots };
 }
 const keyText = k => { const [c,v] = k.split("|"); return c==="abv" ? v+" ABV" : c==="note" ? ((EMOJI[v]||"")+" "+v).trim() : v; };
-function glassSVG(o){   // o: {name, color, sub, left:[{slot,text,color,strong,dash}], right:[...]}
-  const id = "cg" + (++svgId), step = 19, Lc = G.layout.left.length, Rc = G.layout.right.length;
-  const top = 34, gh = Math.max(118, Math.max(Lc, Rc)*step + 16), bot = top + gh, gx = 128, gw = 84, b = gw*0.16, cx = gx + gw/2;
+const STEP = 20;
+function glassSVG(o){   // o: {name, color, sub, marks:[{slot, side, text, color, strong, dash, band}]}
+  const id = "cg" + (++svgId), N = Math.max(R.layout.slots.length, 1);
+  const top = 30, foam = 8, gh = Math.max(120, N*STEP + foam + 4), bot = top + gh, gx = 128, gw = 84, b = gw*0.16, cx = gx + gw/2;
   const H = bot + (o.sub ? 30 : 12), path = `M${gx} ${top} L${gx+gw} ${top} L${gx+gw-b} ${bot} L${gx+b} ${bot} Z`;
-  const yL = i => top + (i+0.5)*gh/Math.max(Lc,1), yR = i => top + (i+0.5)*gh/Math.max(Rc,1);
-  const dark = /^#(1|2|3|4|5|6|7)/.test(o.color) || o.color==="#7b3f12";
+  const s0 = top + foam, sh = (gh - foam - 4) / N, yc = i => s0 + (i+0.5)*sh;
   let s = `<svg viewBox="0 0 340 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escH(o.name)}">
     <defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs>
     <text x="170" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="#1d1d1f">${escH(o.name)}</text>
     <g clip-path="url(#${id})"><rect x="${gx}" y="${top}" width="${gw}" height="${gh}" fill="${o.color}"/>
-      <rect x="${gx}" y="${top}" width="${gw}" height="7" fill="#fffaf0"/>
-      <rect x="${gx+gw*0.14}" y="${top+7}" width="6" height="${gh}" fill="#fff" opacity=".22"/></g>
+      <rect x="${gx}" y="${top}" width="${gw}" height="${foam}" fill="#fffaf0"/>`;
+  o.marks.filter(m=>m.band).forEach(m=>{ s += `<rect x="${gx}" y="${s0 + m.slot*sh}" width="${gw}" height="${sh}" fill="${m.band}"/>
+      <rect x="${gx}" y="${s0 + m.slot*sh}" width="${gw}" height="1.2" fill="#fff" opacity=".85"/><rect x="${gx}" y="${s0 + (m.slot+1)*sh - 1.2}" width="${gw}" height="1.2" fill="#fff" opacity=".85"/>`; });
+  s += `<rect x="${gx+gw*0.14}" y="${top+foam}" width="6" height="${gh}" fill="#fff" opacity=".2"/></g>
     <path d="${path}" fill="none" stroke="#5d626b" stroke-width="2" stroke-linejoin="round"/>`;
-  const line = (e, y, x1, x2, anchorX, anchor) => {
-    const w = e.strong ? 3 : 1.6, halo = e.strong ? 7 : 4.5;
-    s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-width="${halo}" stroke-linecap="round" opacity="${e.strong?1:(dark?.55:.75)}"/>
-      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${e.color}" stroke-width="${w}" stroke-linecap="round" ${e.dash?'stroke-dasharray="5 3"':""}/>
-      <circle cx="${cx}" cy="${y}" r="${e.strong?5:3.2}" fill="${e.color}" stroke="#fff" stroke-width="${e.strong?2:1.2}"/>
-      <text x="${anchorX}" y="${y+4}" text-anchor="${anchor}" font-size="11.5" font-weight="${e.strong?800:500}" fill="${e.color}">${escH(e.text)}</text>`; };
-  o.left.forEach(e=>line(e, yL(e.slot), 118, cx, 114, "end"));
-  o.right.forEach(e=>line(e, yR(e.slot), 222, cx, 226, "start"));
+  o.marks.forEach(m=>{
+    const y = yc(m.slot), L = m.side==="left", x1 = L ? 118 : 222, x2 = L ? gx + 4 : gx + gw - 4, tx = L ? 114 : 226;
+    s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${m.color}" stroke-width="${m.strong?2.6:1.4}" ${m.dash?'stroke-dasharray="5 3"':""}/>
+      <text x="${tx}" y="${y+4}" text-anchor="${L?"end":"start"}" font-size="11.5" font-weight="${m.strong?800:500}" fill="${m.color}">${escH(m.text)}</text>`; });
   if(o.sub) s += `<text x="170" y="${bot+20}" text-anchor="middle" font-size="12" fill="#4a4a4f">${escH(o.sub)}</text>`;
   return s + `</svg>`;
 }
-function entriesFor(g, statusOf){   // every in-game slot this beer uses (+ its wrong catches), mapped to the shared layout
-  const out = {left:[], right:[]};
-  ["left","right"].forEach(sd=>G.layout[sd].forEach((k,slot)=>{
-    const [c,v] = k.split("|"); const inBeer = valuesOf(g.beer,c).includes(v);
-    const e = statusOf(k, inBeer); if(e) out[sd].push(Object.assign({slot}, e)); }));
-  return out;
-}
 function resultDiagram(g){
   const wrongBy = {}; g.wrong.forEach(w=>{ const k=w.cat+"|"+w.v; (wrongBy[k] = wrongBy[k] || {n:0, why:w.why}).n++; });
-  const nGot = Object.values(g.got).reduce((a,n)=>a+n,0), nMiss = Object.values(g.miss).reduce((a,n)=>a+n,0);
-  const e = entriesFor(g, (k, inBeer)=>{
-    const got = g.got[k]||0, miss = g.miss[k]||0, wr = wrongBy[k];
-    if(wr) return {text:`✗ ${keyText(k)}${inBeer?" (too many)":""}${wr.n>1?" ×"+wr.n:""}`, color:ST.wrong, strong:true};
-    if(got) return {text:`✓ ${keyText(k)}${got>1?" ×"+got:""}${miss?` (+${miss} missed)`:""}`, color:ST.got, strong:true};
-    if(miss) return {text:`${keyText(k)} – missed${miss>1?" ×"+miss:""}`, color:ST.miss, strong:true, dash:true};
-    if(inBeer) return {text:keyText(k), color:ST.none};
-    return null; });
-  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, left:e.left, right:e.right,
-    sub:`Caught ${nGot} · Missed ${nMiss} · Wrong ${g.wrong.length}`});
+  const nGot = Object.values(g.got).reduce((a,n)=>a+n,0), nMiss = Object.values(g.miss).reduce((a,n)=>a+n,0), marks = [];
+  R.layout.slots.forEach((k, slot)=>{
+    const [c,v] = k.split("|"), inBeer = valuesOf(g.beer,c).includes(v), got = g.got[k]||0, miss = g.miss[k]||0, wr = wrongBy[k];
+    if(wr) marks.push({slot, side:"right", band:ST.wrong.band, color:ST.wrong.text, strong:true, text:`✗ ${keyText(k)}${inBeer?" (too many)":""}${wr.n>1?" ×"+wr.n:""}`});
+    else if(got) marks.push({slot, side:"left", band:ST.got.band, color:ST.got.text, strong:true, text:`✓ ${keyText(k)}${got>1?" ×"+got:""}${miss?` (+${miss} missed)`:""}`});
+    else if(miss) marks.push({slot, side:"left", band:ST.miss.band, color:ST.miss.text, strong:true, dash:true, text:`${keyText(k)}: missed${miss>1?" ×"+miss:""}`});
+    else if(inBeer) marks.push({slot, side:"left", color:ST.none, text:keyText(k)});
+  });
+  let html = `<div class="diag">` + glassSVG({name:g.beer.name, color:g.beer.color, marks, sub:`Caught ${nGot} · Missed ${nMiss} · Wrong ${g.wrong.length}`});
   html += Object.entries(g.miss).map(([k])=>{ const [c,v]=k.split("|"); return `<p class="nt blue">● ${escH(v)} (${CATS[c].name}) was in ${escH(g.beer.short)}, but it fell past.</p>`; }).join("");
   html += Object.entries(wrongBy).map(([k,w])=>`<p class="nt red">✗ ${escH(w.why)}${/[.!)]$/.test(w.why)?"":"."}</p>`).join("");
   return html + `</div>`;
 }
 function splitGrain(list){ return {grain:list.filter(x=>!/yeast/i.test(x)), yeast:list.filter(x=>/yeast/i.test(x))}; }
 function beerDiagram(g){
-  const b = g.beer, P = G.catsPlayed;
-  const e = entriesFor(g, (k, inBeer)=> inBeer ? {text:keyText(k), color:ST.info, strong:false} : null);
+  const b = g.beer, P = R.catsPlayed, marks = [];
+  R.layout.slots.forEach((k, slot)=>{ const [c,v] = k.split("|"); if(valuesOf(b,c).includes(v)) marks.push({slot, side: c==="hop" ? "left" : "right", color:ST.info, text:keyText(k)}); });
+  if(!P.has("hop")) marks.forEach((m,i)=>{ m.side = i%2 ? "right" : "left"; });   // no hops: alternate sides so labels don't crowd
   const sg = splitGrain(b.grain), other = [];
   if(!P.has("hop")) other.push(`<b>Hops:</b> ${b.hop.join(", ")}`);
   if(!P.has("grain")) { other.push(`<b>Grains:</b> ${sg.grain.join(", ")}`); other.push(`<b>Yeast:</b> ${sg.yeast.join(", ")}`); }
@@ -408,12 +480,11 @@ function beerDiagram(g){
   if(!P.has("abv") || !P.has("ibu")) other.push(`<b>Numbers:</b> ${b.abv}% ABV · ${b.ibu ? b.ibu+" IBU" : "IBU not published"}`);
   if(!P.has("note")) other.push(`<b>Flavors:</b> ${b.note.join(", ")}`);
   other.push(`<b>Dry hop:</b> ${b.dh===3?"TDH (triple)":b.dh===2?"DDH (double)":"single / standard"}`);
-  return `<div class="diag">` + glassSVG({name:b.name, color:b.color, left:e.left, right:e.right}) +
-    `<div class="other"><b>Other ingredients</b><br>${other.join("<br>")}</div></div>`;
+  return `<div class="diag">` + glassSVG({name:b.name, color:b.color, marks}) + `<div class="other"><b>Other ingredients</b><br>${other.join("<br>")}</div></div>`;
 }
 $("toggleBeers").onclick = ()=>{ const showing = !$("beersView").classList.contains("hide");
   $("beersView").classList.toggle("hide", showing); $("resultsView").classList.toggle("hide", !showing);
-  $("toggleBeers").textContent = showing ? "🍺 Show beers in this game" : "← Back to my results"; $("over").scrollTop = 0; };
+  $("toggleBeers").textContent = showing ? "🍺 Show beers in this game" : "← Back to my score card"; scrollTopOver(); };
 
 // ---------- LOOP ----------
 function loop(t){
@@ -506,7 +577,7 @@ function draw(){
 }
 
 // ---------- MENUS ----------
-function hideAll(){ ["menu","how","pause","round","over"].forEach(id=>$(id).classList.add("hide")); }
+function hideAll(){ ["menu","how","pause","round","over","news","scores"].forEach(id=>$(id).classList.add("hide")); }
 function pauseGame(){ if(!running) return; running=false; $("pause").classList.remove("hide"); }
 function resume(){ hideAll(); running=true; last=performance.now(); requestAnimationFrame(loop); }
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) pauseGame(); });
@@ -517,18 +588,62 @@ $("finish").onclick = ()=>{ hideAll(); gameOver(true); };
 $("nextRound").onclick = ()=>{ G.level++; startRound(); resume(); };
 $("again").onclick = newGame; $("toMenu").onclick = ()=>{ hideAll(); showMenu(); };
 $("howBtn").onclick = ()=>$("how").classList.remove("hide"); $("howClose").onclick = ()=>$("how").classList.add("hide");
-function optGroup(id, key, after){ const el=$(id); el.querySelectorAll(".opt").forEach(b=>{ b.classList.toggle("on", b.dataset.v===prefs[key]);
-  b.onclick=()=>{ prefs[key]=b.dataset.v; S.set("hopdrop-prefs",prefs); optGroup(id,key,after); after&&after(); }; }); }
-function showMenu(){
-  $("preset").innerHTML = PRESETS.map(p=>`<button class="opt" data-v="${p[0]}">${p[1]}</button>`).join("");
-  $("beerList").innerHTML = BEERS.map(b=>`<label><input type="checkbox" value="${b.id}" ${prefs.custom.includes(b.id)?"checked":""}> ${b.name}</label>`).join("");
-  $("beerList").onchange = ()=>{ const c=[...$("beerList").querySelectorAll("input:checked")].map(i=>i.value);
-    if(c.length>6){ alert("Max 6 glasses."); showMenu(); return; } prefs.custom=c; S.set("hopdrop-prefs",prefs); };
-  const upd = ()=>{ $("custom").classList.toggle("hide", prefs.preset!=="custom"); $("diffInfo").textContent = DIFF[prefs.diff].label;
-    $("best").textContent = Object.keys(best).length ? "Best: " + Object.entries(best).map(([k,v])=>`${k} ${v}`).join(" · ") : ""; };
-  optGroup("diff","diff",upd); optGroup("preset","preset",upd); optGroup("cats","cats",upd); upd();
-  $("menu").classList.remove("hide"); G = null; resize(); draw();
+const CAT_OPTS = [["ladder","Level ladder"],["hop","Hops only"],["note","Flavors only"],["numbers","ABV & IBU only"],["all","Everything mixed"]];
+function fillSelect(id, opts, val, onchange){ const el = $(id);
+  el.innerHTML = opts.map(([v,l])=>`<option value="${v}">${escH(l)}</option>`).join(""); el.value = val;
+  el.onchange = ()=>{ onchange(el.value); S.set("hopdrop-prefs", prefs); updMenu(); }; }
+function updMenu(){
+  $("custom").classList.toggle("hide", prefs.preset!=="custom");
+  $("diffInfo").textContent = DIFF[prefs.diff].label;
+  $("best").textContent = `Best · ${prefs.diff[0].toUpperCase()+prefs.diff.slice(1)} ${best[prefs.diff]||0}`;
 }
+function showMenu(){
+  fillSelect("selDiff", [["normal","Normal"],["easy","Easy"],["advanced","Advanced"]], prefs.diff, v=>prefs.diff=v);
+  fillSelect("selPreset", PRESETS.map(p=>[p[0], p[0]==="custom" ? "Pick my own…" : p[1]]), prefs.preset, v=>prefs.preset=v);
+  fillSelect("selCats", CAT_OPTS, prefs.cats, v=>prefs.cats=v);
+  $("beerList").innerHTML = BEERS.map(b=>`<label><input type="checkbox" value="${b.id}" ${prefs.custom.includes(b.id)?"checked":""}> ${escH(b.short)}</label>`).join("");
+  $("beerList").onchange = e=>{ const c=[...$("beerList").querySelectorAll("input:checked")].map(i=>i.value);
+    if(c.length>6){ e.target.checked = false; alert("Max 6 glasses."); return; } prefs.custom=c; S.set("hopdrop-prefs",prefs); };
+  updMenu(); $("menu").classList.remove("hide"); $("menu").scrollTop = 0; G = null; resize(); draw();
+}
+// ---- What's new
+$("newsBtn").onclick = ()=>{
+  $("newsList").innerHTML = CHANGELOG.slice().reverse().map(v=>`<div class="vcard ${v.v===VERSION?"cur":""}"><h4>${escH(v.v)} <span class="badge ${v.v===VERSION?"now":"past"}">${v.v===VERSION?"You're playing this":"Past version · FYI"}</span></h4>
+    <p class="muted" style="margin:0">${escH(v.date)} · ${escH(v.title)}</p><ul>${v.changes.map(c=>`<li>${escH(c)}</li>`).join("")}</ul></div>`).join("");
+  $("news").classList.remove("hide"); scrollTop0("news"); };
+$("newsClose").onclick = ()=>$("news").classList.add("hide");
+function scrollTop0(id){ $(id).scrollTop = 0; const b=$(id).querySelector(".box"); if(b) b.scrollTop = 0; }
+// ---- Scores: history, save to file, load from file
+function openScores(){
+  const hist = S.get("hopdrop-history", []);
+  $("playerName").value = prefs.player || "";
+  $("bestLine").textContent = ["easy","normal","advanced"].map(d=>`${d[0].toUpperCase()+d.slice(1)} ${best[d]||0}`).join(" · ");
+  $("scoreList").innerHTML = hist.length ? hist.map((r,i)=>`<div class="srow"><span class="sc">${r.score}</span>
+     <span class="meta"><b>${escH(r.player)}</b> · ${escH(r.diff)} · ${escH(presetName(r.preset))}<br>${new Date(r.date).toLocaleString()} · Round ${r.round} · ${r.finished?"finished":"lost"}</span>
+     <button data-view="${i}">View</button><button data-del="${i}" aria-label="Delete this game">✕</button></div>`).join("")
+    : `<p class="muted">No games saved yet. Finish a game and it appears here.</p>`;
+  $("scores").classList.remove("hide"); scrollTop0("scores");
+}
+$("scoresBtn").onclick = openScores; $("overScores").onclick = ()=>{ $("over").classList.add("hide"); openScores(); };
+$("scoresClose").onclick = ()=>{ $("scores").classList.add("hide"); if(!G) $("menu").classList.remove("hide"); };
+$("backScores").onclick = ()=>{ $("over").classList.add("hide"); openScores(); };
+$("playerName").oninput = e=>{ prefs.player = e.target.value.trim().slice(0,24); S.set("hopdrop-prefs", prefs); };
+$("scoreList").onclick = e=>{ const hist = S.get("hopdrop-history", []);
+  if(e.target.dataset.view !== undefined){ $("scores").classList.add("hide"); $("menu").classList.add("hide"); renderResults(hist[+e.target.dataset.view], true); }
+  if(e.target.dataset.del !== undefined && confirm("Delete this saved game?")){ hist.splice(+e.target.dataset.del, 1); S.set("hopdrop-history", hist); openScores(); } };
+$("exportScores").onclick = ()=>{ const data = { app:"hop-drop", schema:1, exportedBy: prefs.player||"Player", exported:new Date().toISOString(), version:VERSION, best, history:S.get("hopdrop-history",[]) };
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  a.download = `hop-drop-scores-${new Date().toISOString().slice(0,10)}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); };
+$("importScores").onchange = e=>{ const f = e.target.files[0]; if(!f) return; const rd = new FileReader();
+  rd.onload = ()=>{ try{ const d = JSON.parse(rd.result); if(d.app!=="hop-drop" || !Array.isArray(d.history)) throw 0;
+      const hist = S.get("hopdrop-history", []), ids = new Set(hist.map(r=>r.id)); let n = 0;
+      d.history.forEach(r=>{ if(r && r.id && !ids.has(r.id) && Array.isArray(r.glasses)){ hist.push(r); n++; } });
+      hist.sort((a,b)=>b.date.localeCompare(a.date)); S.set("hopdrop-history", hist.slice(0,300));
+      Object.entries(d.best||{}).forEach(([k,v])=>{ if((best[k]||0) < v) best[k] = v; }); S.set("hopdrop-best", best);
+      alert(`Loaded ${n} new game${n===1?"":"s"}.`); openScores();
+    }catch(err){ alert("That file isn't a Hop Drop scores file."); } };
+  rd.readAsText(f); e.target.value = ""; };
+$("clearScores").onclick = ()=>{ if(confirm("Delete ALL saved games and best scores on this device? Save them to a file first if you want to keep them.")){ S.set("hopdrop-history", []); best = {}; S.set("hopdrop-best", best); openScores(); } };
 $("start").onclick = newGame;
 resize(); showMenu();
 </script>

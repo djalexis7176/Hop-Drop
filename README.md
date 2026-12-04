@@ -1,2 +1,69 @@
-# Hop-Drop
-a game to learn while playing the hops flavors and ingredients of north park beer co taplist
+# NPBC Hop Drop: ver.4
+
+**New start page, scores & what's new** (Dec 4, 2026)
+
+A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
+
+## What's new in ver.4
+
+- New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.
+- Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).
+- End-of-game screen always opens on your score card; 'Show beers in this game' is a button.
+- Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.
+- Score files include player name, date and app version, ready for a future compare / compete feature.
+- In-game 'What's new' page (this list) showing which version you're playing.
+- README.md in each version folder.
+
+## Files in this folder
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole game (must keep this exact name for GitHub Pages) |
+| `manifest.webmanifest` | Home-screen name and icon settings (Android) |
+| `icon-192.png`, `icon-512.png` | App icons |
+| `README.md` | This file |
+
+## Updating the game on GitHub
+
+1. Unzip the version folder.
+2. In the `hop-drop` repo: **Add file → Upload files**, add every file from inside the folder (not the folder itself), and commit.
+3. Wait 1–2 minutes for Pages to rebuild, refresh the game, and check the version on the start page.
+
+Saved scores and settings live in your phone's browser and carry over between versions. Use **Scores → Save scores to file** to back them up.
+
+## Version history
+
+### ver.4: New start page, scores & what's new (Dec 4, 2026)  ← current
+
+- New 'Taproom Night' start page with drop-down menus for difficulty, beers and what falls.
+- Score card glasses now fill each ingredient's band with its result color: green caught and blue missed (labels on the left), red wrong glass (labels on the right).
+- End-of-game screen always opens on your score card; 'Show beers in this game' is a button.
+- Score history: every finished game is saved with your player name; view any past score card, delete games, save all scores to a file and load them on another device.
+- Score files include player name, date and app version, ready for a future compare / compete feature.
+- In-game 'What's new' page (this list) showing which version you're playing.
+- README.md in each version folder.
+
+### ver.3: Aligned diagrams (Dec 3, 2026)
+
+- Every ingredient sits at the same height on every glass so you can follow one line across beers.
+- Glasses drawn in each beer's own color.
+- Score card shows all ingredients from the game, with gray for ones that never fell.
+
+### ver.2: Score diagrams (Dec 3, 2026)
+
+- End-of-game glass diagrams: caught (green), missed (blue) and wrong-glass (red) lines with notes.
+- 'Show beers in this game' view listing what goes in every glass, plus other ingredients under each glass.
+- 'End game & see results' (pause menu) and 'Finish & see results' (round clear) so winners see results too.
+- Version label on the menu.
+
+### ver.1: First release (Dec 3, 2026)
+
+- Catch falling ingredients in the right North Park Beer Co. glass: tap glasses up from the rack, slide them together, tap to send them back.
+- Hops, grain & yeast, ABV, IBU and flavor notes for the 17 North Park house beers.
+- Cracks spill the beer and cost a life; decoys from other beers should be dodged.
+- Easy / Normal / Advanced (Advanced adds the dry-hop rule: TDH 3x, DDH 2x, otherwise 1x).
+- Beer presets (Fu! family, Hazies, Pils/German/dark, random, pick your own) and a level ladder.
+- 'Learn from the cracks' list at the end of a game.
+
+---
+Data: hops, ABV, IBU and flavors from NPBC's North Park tap list (Dec 2, 2026). Grain & yeast are typical for each style, not NPBC's published recipes.
