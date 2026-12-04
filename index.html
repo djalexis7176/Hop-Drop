@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hop Drop">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAFB0lEQVR4AaxWW2xUVRTd58yrM9MWhZaWqgiCVKQm0BRTWiGoqSZa0BhMbP3QaELkU0MkscWggQ+JJCQ28mFERZJaArEaDBFJTKP19VHERAwk6ofa2te8Ou3MvTP3bNe5d15tZybzYXNnZ919137vc1LZ0tNxX0+Hlr22zOBOrcngpfptz+3UXyvjS1LEioiJLSrAXIAX6WtXBaqCnsr5Et6ZBbxriWBlcfBWv9fnjs0YFfLhUzITK85KUYCX6r3V7rp7A8E7PZ5Azqoc3/EpUQEp8NAHSC7AjsaRWr9+d13dpho8G7saslZan8UO05F5PWYglHLetVyO3dLdvPbuNY0N/lXuWDiGx7dCNtU3blq7wSM9y/noAbLM6VEBE/quu2RXsAwLIadnZ+LmnCAK1gara6uJxJwRnQ6FBInytsxC4ocatbRIy6JzJpGIpC2LQ5Oh2cmQslQyrjJWRfk6S9ubRZItJpDQJaYsJspjNgxzZjZkJMyJq7Eqf5U/4Pt3LJZMGLPhMKRtu4hfYKv1khgzIHLmnMGE7Jbrx3+M3/wscmM48vdP8Ur4pPMmqexTBslMkGTLUtiIqGQYdppZirNEjwrQGYJfnJ1K5OZ167E8lTAdDmaQ8y4KYizFRw4cGBsa+vr905+/M/Dr8PDI6Q9W1t5Shu94J3uLdL2kO6PPc7ZLebymfvXFU+8+272nJlhze2MjdhRP0+qGgb6+xvr65Xyl8rbAMj9PFkVx25aWe9bdRcv+tre0dG5tJbZ3hIvb4itmgG4gf1uCp7d2Eb4y+sP3Z7qnhrdHLj+8MPpk6MtH/jrXfuO9LZdOPnpp5Ft7sxfxtabAD2aAihCfEQ3fGN/0mdA2Dk6Z6dlkFeHQ6p/QbBtH00HDSDmcUrbQyxwD3SyK4SVsBIgZbhkxhEAuRBRJ+00zrW8e1l1iFkWx1FoFBtvnAnIpVhZPz0sh3cQI4QQSQsjQgktZisrakiJJCpGpvJyKMiMA0vZWC4FATC7f1JzORu9FWQ+6AmYCz5bocBE8HraE9MA/mXEwcIlKl2dyDky8QVIZW8nonb5HyY4hcHY4Ey+PxyMkhJd07iSkW1atENI7ESWuwFbCL4Gn0CUqhWdiyiQvwR8Ro/HJqMne6LwqxS/UYwawYcK0MjGKYNNITcerhLeGPEGh6+DpRCBppGBl74h9F6jifmR2O5Eb9oeQpRO/UG8Y6ZmEj804pebRdcwglPClzHQhpxSWxMSWttK5lMCJRPKX8YDwryZfgyuwRgYaf5upWVhIVmKLk6xzRwzCtuF/L8wjc1ss0p84P7Gjn9oOxjoOp7pO+Ae+mCrPp6wfVIDOIPOMfPEh6XOJ53eL+zfKV/bI1vXymU5xrNf92DYOR+b2Pxh/YdeCR0VffUIc7ZG7Nsu2DeLgXvfWddT7gAuavW1SKcebzg849+5oublJ7Nws7qiTj7fKt4fVU+3itpXi5z9UR7NmBrzi5MXU/i732lUiadD2jaK7VR7/NL2v3dW0kq79STuacxlj8tqnLKiUgBMGfXNdkaKkSYf3YYn10nx1lQ99aKHqump6udt98x81HaUr1/j3cQbt9addmDAxXR5Thz6ycJIo322CC8I3PQPEU9R/1lpI0JFB6+iQ9eYn6rUz6eMX1Gwsw3nplPXWeTU4wv1n06PX+cJ3fOyc9cag1fex1odwtjE/20/OpwRCfGbMQHv53/F/AAAA//9QasnzAAAABklEQVQDALTNtwOPiN51AAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NPBC Hop Drop</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#14213d;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block}
+.ov{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(10,16,32,.86);padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));touch-action:pan-y}
+.box{background:#fff;color:#1d1d1f;border-radius:20px;max-width:520px;width:100%;max-height:100%;overflow:auto;padding:18px;-webkit-overflow-scrolling:touch}
+.box h1{margin:0 0 2px;font-size:26px}.box h2{margin:0 0 8px;font-size:21px}
+.box h3{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8a6d1f}
+.box p{margin:6px 0}.muted{color:#6b6b70;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid #ddd6c6;background:#faf8f2;border-radius:999px;padding:8px 13px;font-size:15px;cursor:pointer;color:#1d1d1f}
+.opt.on{background:#1f3864;border-color:#1f3864;color:#fff}
+.beers{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.beers label{display:flex;gap:6px;align-items:center;font-size:14px;background:#faf8f2;border:1px solid #e6e0d2;border-radius:10px;padding:7px}
+.go{width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:700;background:#e0a400;color:#1d1d1f;cursor:pointer}
+.go.sec{background:#efebe2;font-size:16px;font-weight:600}
+.rules{font-size:14px}.rules li{margin:3px 0}
+.miss{font-size:14px;border-top:1px solid #eee;padding:7px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="sa" style="position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none"></div>
+
+<div class="ov" id="menu"><div class="box">
+  <h1>🍺 NPBC Hop Drop</h1>
+  <p class="muted">Catch each falling ingredient in the right North Park Beer Co. glass.</p>
+  <h3>Difficulty</h3>
+  <div class="opts" id="diff">
+    <button class="opt" data-v="easy">Easy</button><button class="opt on" data-v="normal">Normal</button><button class="opt" data-v="advanced">Advanced</button>
+  </div>
+  <p class="muted" id="diffInfo"></p>
+  <h3>Which beers?</h3>
+  <div class="opts" id="preset"></div>
+  <div id="custom" class="hide" style="margin-top:8px"><p class="muted">Pick 2–6 beers:</p><div class="beers" id="beerList"></div></div>
+  <h3>Start with</h3>
+  <div class="opts" id="cats">
+    <button class="opt on" data-v="ladder">Level ladder (hops first)</button>
+    <button class="opt" data-v="hop">Hops only</button>
+    <button class="opt" data-v="note">Flavors only</button>
+    <button class="opt" data-v="numbers">ABV &amp; IBU only</button>
+    <button class="opt" data-v="all">Everything mixed</button>
+  </div>
+  <button class="go" id="start">Start ▶︎</button>
+  <button class="go sec" id="howBtn">How to play</button>
+  <p class="muted" id="best" style="text-align:center"></p>
+</div></div>
+
+<div class="ov hide" id="how"><div class="box rules">
+  <h2>How to play</h2>
+  <ul>
+    <li><b>Glasses</b> wait in the rack at the bottom. <b>Tap a glass</b> to lift it into play.</li>
+    <li><b>Slide anywhere</b> on the screen to move the glasses in play left and right. Lift more glasses and they <b>join the group</b> and slide together.</li>
+    <li><b>Tap a glass in play</b> (or its empty rack slot) to send it back down.</li>
+    <li>Catch an ingredient in a glass that <b>contains it</b> and the glass fills. Fill every glass to clear the round.</li>
+    <li>Catch it in the <b>wrong glass</b> and the glass <b>cracks</b>: the beer spills and you lose a ❤.</li>
+    <li>If an ingredient belongs to <b>none</b> of your beers, let it fall (a decoy). Dodging decoys earns bonus points.</li>
+    <li>The level ladder adds more each round: <b>hops → grain &amp; yeast → ABV &amp; IBU → flavors</b>. Then it gets faster.</li>
+    <li><b>Advanced:</b> faster, everything mixed, more decoys, and a dry-hop rule. A <b>TDH</b> beer takes the same hop up to <b>3×</b>, <b>DDH</b> up to <b>2×</b>, and any other beer or ingredient only once. One too many cracks the glass.</li>
+    <li>Glass names are shortened: TDH Geo Gal = TDH Geometric Galaxy, Rare Restraint = A Rare Moment of Restraint, Aroma Con = TDH Aroma Constrictor, and so on.</li>
+  </ul>
+  <p class="muted">Hops, ABV, IBU and flavors come from NPBC's North Park tap list (Dec 2, 2026). Grain &amp; yeast are typical for each style, not NPBC's published recipes.</p>
+  <button class="go" id="howClose">Got it</button>
+</div></div>
+
+<div class="ov hide" id="pause"><div class="box" style="text-align:center">
+  <h2>Paused</h2>
+  <button class="go" id="resume">Resume ▶︎</button>
+  <button class="go sec" id="quit">Quit to menu</button>
+</div></div>
+
+<div class="ov hide" id="round"><div class="box" style="text-align:center">
+  <h2 id="roundTitle">Round clear! 🍻</h2>
+  <p id="roundText"></p>
+  <button class="go" id="nextRound">Next round ▶︎</button>
+</div></div>
+
+<div class="ov hide" id="over"><div class="box">
+  <h2>Last call! 🍺</h2>
+  <p id="overText"></p>
+  <h3>Learn from the cracks</h3>
+  <div id="mistakes"></div>
+  <button class="go" id="again">Play again</button>
+  <button class="go sec" id="toMenu">Menu</button>
+</div></div>
+
+<script>
+// ---------- DATA (NPBC North Park tap list, Dec 2, 2026; grain/yeast = typical for style) ----------
+const BEERS = [{"id": "hopfu", "name": "Hop-Fu!", "short": "Hop-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.5", "ibu": 65, "hop": ["Chinook", "Simcoe", "Citra", "Amarillo", "Mosaic", "Columbus"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Pine", "Resin", "Grapefruit", "Lemon", "Stone fruit", "Floral"], "color": "#f6c043"}, {"id": "origins", "name": "Origins of Fu!", "short": "Origins Fu", "fam": "West Coast IPA", "dh": 3, "abv": "8.0", "ibu": null, "hop": ["Amarillo", "Citra", "Columbus", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Berry", "Grape", "Tropical candy", "Citrus", "Resin"], "color": "#efb52f"}, {"id": "fuexpress", "name": "Fu! Express", "short": "Fu! Express", "fam": "West Coast IPA", "dh": 3, "abv": "7.0", "ibu": 65, "hop": ["Krush", "Columbus", "Citra", "Mosaic", "Amarillo", "Simcoe", "Nectaron"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Dank", "Diesel", "Pineapple", "Melon", "Lemon", "Resin", "Watermelon"], "color": "#f3bd3a"}, {"id": "grandfu", "name": "Grand-Fu!", "short": "Grand-Fu!", "fam": "West Coast IPA", "dh": 2, "abv": "7.0", "ibu": 45, "hop": ["Columbus", "Krush", "Mosaic", "Nectaron", "Simcoe"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Strawberry", "Mango", "Orange"], "color": "#f6c043"}, {"id": "freshie", "name": "Freshie Fresh", "short": "Freshie", "fam": "West Coast IPA", "dh": 2, "abv": "7.2", "ibu": null, "hop": ["Mosaic"], "grain": ["2-Row Pale Malt", "American Ale Yeast"], "note": ["Blueberry", "Blackberry", "Grape", "Dank"], "color": "#f2c14e"}, {"id": "dance", "name": "Interpretive Dance", "short": "Int. Dance", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Nelson Sauvin", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Passion fruit", "Pineapple", "Guava", "Lime"], "color": "#f0a830"}, {"id": "geogal", "name": "TDH Geometric Galaxy", "short": "TDH Geo Gal", "fam": "Hazy IPA", "dh": 3, "abv": "8.5", "ibu": null, "hop": ["Citra", "Mosaic", "Galaxy", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Passion fruit", "Mango", "Orange"], "color": "#eea32b"}, {"id": "pillow", "name": "X-Raying Pillow", "short": "X-Ray Pillow", "fam": "Hazy IPA", "dh": 3, "abv": "8.4", "ibu": null, "hop": ["Mosaic", "Citra", "Galaxy"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Berry", "Guava", "Orange", "Peach"], "color": "#f1ab35"}, {"id": "aroma", "name": "TDH Aroma Constrictor", "short": "Aroma Con", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Motueka", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Mango", "Pineapple", "Strawberry", "Citrus"], "color": "#f0a42a"}, {"id": "carving", "name": "Carving Is Hard", "short": "Carving", "fam": "Hazy IPA", "dh": 3, "abv": "7.0", "ibu": null, "hop": ["Citra", "Nugget", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Oats", "Wheat", "London Ale III Yeast"], "note": ["Citrus", "Stone fruit", "White grape"], "color": "#eda534"}, {"id": "birdie", "name": "Birdie To Bogey", "short": "Birdie", "fam": "West Coast Pils", "dh": 1, "abv": "5.4", "ibu": 10, "hop": ["Strata", "Citra", "Mosaic"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Lime", "Berry", "Pine"], "color": "#f7de78"}, {"id": "detour", "name": "Shared Detour", "short": "Shared Detour", "fam": "West Coast Pils", "dh": 1, "abv": "5.8", "ibu": null, "hop": ["HBC 1134", "NZ-109", "Tangier", "Mosaic", "Nelson Sauvin"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lemon", "Grapefruit", "Sauv Blanc", "Tangerine", "Rose"], "color": "#f5d968"}, {"id": "restraint", "name": "A Rare Moment of Restraint", "short": "Rare Restraint", "fam": "West Coast Pils", "dh": 1, "abv": "5.5", "ibu": null, "hop": ["Columbus", "Krush", "Mosaic", "Peacharine", "Tropical Fusion", "Simcoe"], "grain": ["Pilsner Malt", "Lager Yeast"], "note": ["Lime", "Dank", "Blueberry", "Lemongrass"], "color": "#f6dc70"}, {"id": "kolsch", "name": "NP Kolsch", "short": "NP Kolsch", "fam": "German classic", "dh": 1, "abv": "4.7", "ibu": null, "hop": ["Noble hops"], "grain": ["Pilsner Malt", "Kölsch Yeast"], "note": ["Bread", "Malt sweetness"], "color": "#f4d86a"}, {"id": "dunkel", "name": "NP Dunkel", "short": "NP Dunkel", "fam": "German classic", "dh": 1, "abv": "4.8", "ibu": 26, "hop": ["Noble hops"], "grain": ["Munich Malt", "Lager Yeast"], "note": ["Bread", "Toffee", "Walnut"], "color": "#7b3f12"}, {"id": "dublin", "name": "Dublin Phenix (nitro stout)", "short": "Dublin Phx", "fam": "Dark", "dh": 1, "abv": "4.3", "ibu": 38, "hop": ["English hops"], "grain": ["Roasted Barley", "Flaked Barley", "Irish Ale Yeast"], "note": ["Roast", "Chocolate", "Toffee"], "color": "#2a1a10"}, {"id": "darkside", "name": "Dark Side of the Fu!", "short": "Dark Side Fu", "fam": "Dark", "dh": 2, "abv": "7.8", "ibu": 65, "hop": ["Chinook", "Columbus", "Simcoe", "Mosaic", "Nectaron"], "grain": ["2-Row Pale Malt", "Dehusked Dark Malt", "American Ale Yeast"], "note": ["Citrus", "Stone fruit", "Roast"], "color": "#1f140c"}];
+const EMOJI = {"Pine": "🌲", "Resin": "🍯", "Grapefruit": "🍊", "Lemon": "🍋", "Lime": "🍈", "Orange": "🍊", "Tangerine": "🍊", "Citrus": "🍋", "Stone fruit": "🍑", "Peach": "🍑", "Floral": "🌸", "Rose": "🌹", "Berry": "🍒", "Strawberry": "🍓", "Blueberry": "🫐", "Blackberry": "🫐", "Grape": "🍇", "White grape": "🍇", "Sauv Blanc": "🥂", "Tropical candy": "🍬", "Pineapple": "🍍", "Mango": "🥭", "Melon": "🍈", "Watermelon": "🍉", "Passion fruit": "🌺", "Guava": "🍐", "Lemongrass": "🌾", "Dank": "🌿", "Diesel": "⛽", "Bread": "🍞", "Malt sweetness": "🍯", "Toffee": "🍬", "Walnut": "🌰", "Roast": "☕", "Chocolate": "🍫"};
+const CATS = {
+  hop:   {name:"Hop",         color:"#3f8f3a", icon:"🌿"},
+  grain: {name:"Grain/Yeast", color:"#a0743a", icon:"🌾"},
+  abv:   {name:"ABV",         color:"#c0392b", icon:""},
+  ibu:   {name:"IBU",         color:"#6c4fb3", icon:""},
+  note:  {name:"Flavor",      color:"#d9822b", icon:""},
+};
+const DIFF = {
+  easy:     {speed:70,  spawn:2.5, need:4, decoy:0,    lives:5, cap:false, label:"Slow, 5 lives, no decoys."},
+  normal:   {speed:95,  spawn:2.0, need:5, decoy:0.08, lives:3, cap:false, label:"Medium speed, 3 lives, a few decoys."},
+  advanced: {speed:125, spawn:1.5, need:6, decoy:0.16, lives:3, cap:true,  label:"Fast, everything mixed, more decoys, plus the dry-hop limit (TDH 3× · DDH 2× · otherwise 1×)."},
+};
+const PRESETS = [
+  ["fu","Fu! family",["hopfu","origins","fuexpress","grandfu","freshie","darkside"]],
+  ["hazy","Hazies",["dance","geogal","pillow","aroma","carving"]],
+  ["crisp","Pils, German & dark",["birdie","detour","restraint","kolsch","dunkel","dublin"]],
+  ["rand","Random 6",null],
+  ["all17","Random 6 (hard mix)",null],
+  ["custom","Pick my own",[]],
+];
+
+// ---------- STORAGE ----------
+const S = { get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+let prefs = Object.assign({diff:"normal", preset:"fu", custom:["hopfu","geogal","birdie","dunkel"], cats:"ladder"}, S.get("hopdrop-prefs",{}));
+let best = S.get("hopdrop-best", {});
+
+// ---------- CANVAS ----------
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let W=0,H=0,DPR=1, L={};
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 3);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  const sa = getComputedStyle(document.getElementById("sa"));
+  L.sat = parseFloat(sa.paddingTop)||0; L.sab = parseFloat(sa.paddingBottom)||0;
+  L.hud = 54 + L.sat; L.dockH = Math.min(132, Math.max(112, H*0.16));
+  L.dockY = H - L.dockH - L.sab;
+  if(G){ const n = G.glasses.length;
+    L.gw = Math.min(88, (W-12)/Math.max(n,1)); L.gh = Math.min(104, H*0.14);
+    L.laneY = L.dockY - L.gh - 34; clampGroup(); }
+}
+window.addEventListener("resize", resize);
+
+// ---------- GAME STATE ----------
+let G = null, last = 0, running = false;
+function $(id){return document.getElementById(id)}
+function beerById(id){return BEERS.find(b=>b.id===id)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function chooseBeers(){
+  const p = PRESETS.find(x=>x[0]===prefs.preset);
+  if(p[0]==="custom") return prefs.custom.map(beerById).filter(Boolean);
+  if(p[0]==="rand"){ // one from each family where possible, then fill
+    const fams = shuffle([...new Set(BEERS.map(b=>b.fam))]); const pick=[];
+    fams.forEach(f=>{ if(pick.length<6) pick.push(shuffle(BEERS.filter(b=>b.fam===f))[0]); });
+    shuffle(BEERS.filter(b=>!pick.includes(b))).forEach(b=>{ if(pick.length<6) pick.push(b); });
+    return shuffle(pick);
+  }
+  if(p[0]==="all17") return shuffle(BEERS.filter(b=>["West Coast IPA","Hazy IPA"].includes(b.fam))).slice(0,6);
+  return p[2].map(beerById);
+}
+function catsForLevel(){
+  const c = prefs.cats;
+  if(c==="hop") return ["hop"]; if(c==="note") return ["note"]; if(c==="numbers") return ["abv","ibu"];
+  if(c==="all" || G.diff==="advanced") return G.level<=1 && c!=="all" ? ["hop","note","grain"] : ["hop","grain","abv","ibu","note"];
+  return [["hop"],["hop","grain"],["hop","grain","abv","ibu"],["hop","grain","abv","ibu","note"]][Math.min(G.level-1,3)];
+}
+function valuesOf(b, cat){ if(cat==="abv") return [b.abv+"%"]; if(cat==="ibu") return b.ibu?[b.ibu+" IBU"]:[]; return b[cat]||[]; }
+function limitFor(b, cat){ return cat==="hop" ? b.dh : 1; }
+function capacityLeft(g, cat, v){ if(!G.cfg.cap) return Infinity; return limitFor(g.beer,cat) - (g.counts[cat+"|"+v]||0); }
+
+function newGame(){
+  const beers = chooseBeers();
+  if(beers.length < 2){ alert("Pick at least 2 beers."); return; }
+  G = { diff: prefs.diff, cfg: DIFF[prefs.diff], level:1, score:0, streak:0, bestStreak:0, caught:0, dodged:0,
+        mistakes:[], items:[], toasts:[], spawnT:0.6, gx:0, group:[], cracks:0,
+        glasses: beers.map(b=>({beer:b, fill:0, counts:{}, crackT:0, full:false, need:0})) };
+  G.lives = G.cfg.lives;
+  resize(); startRound(); hideAll(); running = true; last = performance.now(); requestAnimationFrame(loop);
+}
+function startRound(){
+  G.cats = catsForLevel(); G.items = []; G.group = []; G.spawnT = 1.0;
+  G.speed = G.cfg.speed * (1 + 0.12*(G.level-1)); G.spawnEvery = Math.max(0.75, G.cfg.spawn * Math.pow(0.9, G.level-1));
+  G.maxItems = Math.min(4, 1 + Math.floor((G.level)/2) + (G.diff==="advanced"?1:0));
+  G.glasses.forEach(g=>{
+    g.fill=0; g.counts={}; g.crackT=0; g.full=false;
+    let cap = 0; G.cats.forEach(c=>valuesOf(g.beer,c).forEach(()=>cap += G.cfg.cap ? limitFor(g.beer,c) : 99));
+    g.need = Math.max(1, Math.min(G.cfg.need, cap));
+  });
+  G.gx = 0; G.banner = {t:2.6, text:`Round ${G.level}: catch ${G.cats.map(c=>CATS[c].name).filter((v,i,a)=>a.indexOf(v)===i).join(" + ")}`};
+}
+
+// ---------- GROUP / GLASS POSITIONS ----------
+function groupWidth(){ return G.group.length * L.gw; }
+function clampGroup(){ if(!G) return; G.gx = Math.max(4, Math.min(W - 4 - groupWidth(), G.gx)); }
+function activeRect(i){ const x = G.gx + i*L.gw; return {x:x+4, y:L.laneY, w:L.gw-8, h:L.gh}; }
+function dockRect(idx){ const n=G.glasses.length, sw=W/n; const w=Math.min(46, sw-16), h=Math.min(56, L.dockH*0.42);
+  return {x: idx*sw + (sw-w)/2, y: L.dockY + 12, w, h, sx: idx*sw, sw}; }
+function toggleGlass(idx){
+  const g = G.glasses[idx]; if(g.full) return;
+  const pos = G.group.indexOf(idx);
+  if(pos>=0){ G.group.splice(pos,1); }
+  else { // place the new glass so it appears near where it sits in the rack
+    const before = groupWidth(); G.group.push(idx);
+    if(before===0){ const d=dockRect(idx); G.gx = d.x + d.w/2 - L.gw/2; }
+  }
+  clampGroup();
+}
+
+// ---------- INPUT ----------
+let ptr = null;
+cv.addEventListener("pointerdown", e=>{ if(!running||!G) return; ptr = {id:e.pointerId, x0:e.clientX, y0:e.clientY, gx0:G.gx, moved:false}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e=>{ if(!ptr||e.pointerId!==ptr.id) return; const dx=e.clientX-ptr.x0;
+  if(Math.abs(dx)>8 || Math.abs(e.clientY-ptr.y0)>8) ptr.moved = true;
+  if(ptr.moved && G.group.length){ G.gx = ptr.gx0 + dx; clampGroup(); } });
+cv.addEventListener("pointerup", e=>{ if(!ptr||e.pointerId!==ptr.id) return; const p=ptr; ptr=null; if(p.moved) return; tap(e.clientX, e.clientY); });
+cv.addEventListener("pointercancel", ()=>ptr=null);
+function tap(x,y){
+  if(x>W-56 && y<L.hud+6){ pauseGame(); return; }
+  if(y >= L.dockY){ if(y > L.dockY + L.dockH) return; const idx = Math.floor(x/(W/G.glasses.length)); if(idx>=0 && idx<G.glasses.length) toggleGlass(idx); return; }
+  for(let i=0;i<G.group.length;i++){ const r=activeRect(i); if(x>=r.x-4 && x<=r.x+r.w+4 && y>=r.y-10 && y<=r.y+r.h+30){ G.group.splice(i,1); clampGroup(); return; } }
+}
+
+// ---------- SPAWNING ----------
+function spawn(){
+  const live = G.glasses.filter(g=>!g.full);
+  if(!live.length) return;
+  let item = null;
+  if(Math.random() < G.cfg.decoy){ // value from a beer NOT in play that none of ours contain
+    const others = shuffle(BEERS.filter(b=>!G.glasses.some(g=>g.beer.id===b.id)));
+    outer: for(const b of others){ for(const c of shuffle(G.cats.slice())){ for(const v of shuffle(valuesOf(b,c).slice())){
+      if(!G.glasses.some(g=>valuesOf(g.beer,c).includes(v))){ item = {cat:c, v}; break outer; } } } }
+  }
+  if(!item){
+    for(let tries=0; tries<20 && !item; tries++){
+      const g = live[Math.floor(Math.random()*live.length)];
+      const cats = shuffle(G.cats.filter(c=>valuesOf(g.beer,c).length));
+      if(!cats.length) continue;
+      const c = cats[0];
+      let vals = valuesOf(g.beer,c).filter(v=>capacityLeft(g,c,v)>0);
+      if(!vals.length){ if(G.cfg.cap && Math.random()<0.35) vals = valuesOf(g.beer,c); else continue; } // occasional over-limit trap
+      item = {cat:c, v: vals[Math.floor(Math.random()*vals.length)]};
+    }
+  }
+  if(!item) return;
+  let x, ok=false;
+  for(let t=0;t<8 && !ok;t++){ x = 34 + Math.random()*(W-68); ok = !G.items.some(o=>Math.abs(o.x-x)<70 && o.y<120); }
+  G.items.push({...item, x, y: L.hud + 6, label: item.v, done:false});
+}
+
+// ---------- CATCH LOGIC ----------
+function homes(cat, v){ return G.glasses.filter(g=>valuesOf(g.beer,cat).includes(v)).map(g=>g.beer.short); }
+function toast(text, color){ G.toasts.push({text, color, t:1.8}); if(G.toasts.length>3) G.toasts.shift(); }
+function resolveCatch(it, gi){
+  const g = G.glasses[gi], has = valuesOf(g.beer,it.cat).includes(it.v), cap = capacityLeft(g,it.cat,it.v);
+  if(has && cap>0){
+    g.counts[it.cat+"|"+it.v] = (g.counts[it.cat+"|"+it.v]||0) + 1;
+    g.fill = Math.min(100, g.fill + 100/g.need); G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); G.caught++;
+    const pts = 10 + Math.min(20, G.streak*2); G.score += pts;
+    toast(`✓ ${it.v} → ${g.beer.short}  +${pts}`, "#7ee787");
+    if(g.fill >= 99.9){ g.full = true; G.score += 50; const p=G.group.indexOf(gi); if(p>=0) G.group.splice(p,1); clampGroup(); toast(`🍺 ${g.beer.short} is full! +50`, "#f6c043"); }
+    if(G.glasses.every(x=>x.full)) roundClear();
+  } else {
+    let why;
+    if(has) why = `${g.beer.short} already has ${limitFor(g.beer,it.cat)}× ${it.v} (${g.beer.dh===3?"TDH = 3 max":g.beer.dh===2?"DDH = 2 max":"only 1 allowed"})`;
+    else { const h = homes(it.cat,it.v); why = h.length ? `${it.v} goes in: ${h.join(", ")}` : `${it.v} isn't in any of these beers (decoy). Let it fall!`; }
+    crack(gi, why, it);
+  }
+}
+function crack(gi, why, it){
+  const g = G.glasses[gi]; g.fill = 0; g.counts = {}; g.crackT = 1.6; G.streak = 0; G.lives--; G.cracks++;
+  G.mistakes.push({glass:g.beer.name, item:it.v, cat:CATS[it.cat].name, why});
+  toast(`💥 Crack! ${why}`, "#ff7b72"); try{ navigator.vibrate && navigator.vibrate(120); }catch(e){}
+  if(G.lives <= 0) setTimeout(gameOver, 500);
+}
+function missed(it){
+  const valid = G.glasses.some(g=>!g.full && valuesOf(g.beer,it.cat).includes(it.v) && capacityLeft(g,it.cat,it.v)>0);
+  if(valid){ G.streak = 0; if(G.diff!=="easy") G.score = Math.max(0, G.score-5); toast(`Missed ${it.v} → ${homes(it.cat,it.v).join(", ")}`, "#c9d1d9"); }
+  else { G.score += 5; G.dodged++; toast(`👍 Dodged ${it.v} +5`, "#79c0ff"); }
+}
+function roundClear(){
+  running = false;
+  $("roundTitle").textContent = `Round ${G.level} clear! 🍻`;
+  $("roundText").textContent = `Score ${G.score} · Lives ${"❤".repeat(G.lives)} · Next: faster` + (G.level<4 && prefs.cats==="ladder" && G.diff!=="advanced" ? `, and adds ${["Grain & yeast","ABV & IBU","Flavors"][G.level-1]}` : "");
+  $("round").classList.remove("hide");
+}
+function gameOver(){
+  running = false;
+  const key = prefs.diff; const prev = best[key]||0; if(G.score > prev){ best[key] = G.score; S.set("hopdrop-best", best); }
+  $("overText").innerHTML = `Score <b>${G.score}</b> (best on ${key}: ${Math.max(prev,G.score)}) · Round ${G.level} · Caught ${G.caught} · Dodged ${G.dodged} · Best streak ${G.bestStreak}`;
+  const esc = s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  $("mistakes").innerHTML = G.mistakes.length ? G.mistakes.slice(-12).reverse().map(m=>`<div class="miss">💥 <b>${esc(m.item)}</b> (${esc(m.cat)}) in <b>${esc(m.glass)}</b><br><span class="muted">${esc(m.why)}</span></div>`).join("") : `<p class="muted">No cracks. Nice pouring!</p>`;
+  $("over").classList.remove("hide");
+}
+
+// ---------- LOOP ----------
+function loop(t){
+  if(!running) { draw(); return; }
+  const dt = Math.min(0.05, (t-last)/1000); last = t;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+function update(dt){
+  G.spawnT -= dt;
+  if(G.spawnT <= 0 && G.items.length < G.maxItems){ spawn(); G.spawnT = G.spawnEvery * (0.75 + Math.random()*0.5); }
+  G.glasses.forEach(g=>{ if(g.crackT>0) g.crackT = Math.max(0, g.crackT-dt); });
+  for(const it of G.items){
+    const prevY = it.y; it.y += G.speed*dt;
+    if(!it.done && prevY < L.laneY && it.y >= L.laneY){
+      for(let i=0;i<G.group.length;i++){ const r = activeRect(i), gi = G.group[i];
+        if(it.x >= r.x-6 && it.x <= r.x+r.w+6 && G.glasses[gi].crackT<=0){ it.done = true; resolveCatch(it, gi); break; } }
+    }
+    if(!it.done && it.y >= L.dockY - 6){ it.done = true; missed(it); }
+  }
+  G.items = G.items.filter(it=>!it.done);
+  G.toasts.forEach(x=>x.t-=dt); G.toasts = G.toasts.filter(x=>x.t>0);
+  if(G.banner) { G.banner.t -= dt; if(G.banner.t<=0) G.banner=null; }
+}
+
+// ---------- DRAWING ----------
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function glassPath(x,y,w,h){ const b=w*0.16; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w-b,y+h); ctx.lineTo(x+b,y+h); ctx.closePath(); }
+function drawGlass(r, g, active){
+  const {x,y,w,h} = r;
+  ctx.save(); glassPath(x,y,w,h); ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.fill(); ctx.clip();
+  if(g.fill>0){ const fh = h*g.fill/100; ctx.fillStyle = g.beer.color; ctx.fillRect(x, y+h-fh, w, fh);
+    ctx.fillStyle = "#fffaf0"; ctx.fillRect(x, y+h-fh-Math.min(9,h*0.09), w, Math.min(9,h*0.09));
+    ctx.fillStyle="rgba(255,255,255,.25)"; ctx.fillRect(x+w*0.18, y+h-fh, Math.max(3,w*0.07), fh); }
+  ctx.restore();
+  glassPath(x,y,w,h); ctx.lineWidth = active?2.5:1.5; ctx.strokeStyle = g.full ? "#7ee787" : (active ? "#ffffff" : "rgba(255,255,255,.6)"); ctx.stroke();
+  if(g.crackT>0){ ctx.strokeStyle="#ff7b72"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x+w*0.3,y+4); ctx.lineTo(x+w*0.5,y+h*0.35); ctx.lineTo(x+w*0.38,y+h*0.55); ctx.lineTo(x+w*0.62,y+h*0.85);
+    ctx.moveTo(x+w*0.5,y+h*0.35); ctx.lineTo(x+w*0.72,y+h*0.45); ctx.stroke();
+    ctx.fillStyle = `rgba(246,192,67,${0.6*g.crackT/1.6})`; ctx.beginPath(); ctx.ellipse(x+w/2, y+h+8, w*0.8*(1.6-g.crackT+0.4), 6, 0, 0, Math.PI*2); ctx.fill(); }
+  if(g.full){ ctx.font = `${Math.round(w*0.38)}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("✅", x+w/2, y+h/2); }
+}
+function label(text, cx, y, maxW, size, bg){
+  ctx.font = `700 ${size}px -apple-system,system-ui,Arial`; ctx.textAlign="center"; ctx.textBaseline="top";
+  const words = text.split(" "), lines=[]; let cur="";
+  for(const w of words){ const t = cur?cur+" "+w:w; if(ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur=w; } else cur=t; }
+  lines.push(cur); const lh=size+2, bw=Math.min(maxW+8, Math.max(...lines.map(l=>ctx.measureText(l).width))+10), bh=lines.length*lh+4;
+  if(bg){ ctx.fillStyle=bg; rr(cx-bw/2, y-2, bw, bh, 6); ctx.fill(); }
+  ctx.fillStyle="#fff"; lines.slice(0,3).forEach((l,i)=>ctx.fillText(l, cx, y+i*lh));
+}
+function drawItem(it){
+  const c = CATS[it.cat], R = 21;
+  ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(it.x, it.y, R, 0, Math.PI*2); ctx.fill();
+  ctx.lineWidth=2; ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.stroke();
+  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle="#fff";
+  if(it.cat==="abv"||it.cat==="ibu"){ ctx.font="800 12px system-ui,Arial"; ctx.fillText(it.cat.toUpperCase(), it.x, it.y); }
+  else { ctx.font="22px system-ui"; ctx.fillText(it.cat==="note" ? (EMOJI[it.v]||"✨") : c.icon, it.x, it.y+1); }
+  label(it.v, it.x, it.y+R+3, 110, 13, "rgba(0,0,0,.55)");
+}
+function draw(){
+  if(!G){ ctx.fillStyle="#14213d"; ctx.fillRect(0,0,W,H); return; }
+  const grd = ctx.createLinearGradient(0,0,0,H); grd.addColorStop(0,"#1f3864"); grd.addColorStop(1,"#0e1730");
+  ctx.fillStyle = grd; ctx.fillRect(0,0,W,H);
+  // lane guide
+  ctx.fillStyle="rgba(255,255,255,.04)"; ctx.fillRect(0, L.laneY-4, W, L.gh+40);
+  // HUD
+  ctx.fillStyle="rgba(0,0,0,.25)"; ctx.fillRect(0,0,W,L.hud); const hy = L.sat + 27;
+  ctx.textBaseline="middle"; ctx.textAlign="left"; ctx.fillStyle="#fff"; ctx.font="700 16px system-ui,Arial";
+  ctx.fillText(`R${G.level}  ⭐ ${G.score}`, 12, hy);
+  ctx.textAlign="center"; ctx.fillText("❤".repeat(Math.max(0,G.lives)) + (G.streak>1?`  🔥${G.streak}`:""), W/2, hy);
+  ctx.textAlign="right"; ctx.font="22px system-ui"; ctx.fillText("⏸", W-14, hy);
+  // items
+  G.items.forEach(drawItem);
+  // active glasses
+  G.group.forEach((gi,i)=>{ const r = activeRect(i), g=G.glasses[gi]; drawGlass(r, g, true);
+    label(g.beer.short, r.x+r.w/2, r.y+r.h+6, L.gw-6, 12, "rgba(31,56,100,.95)"); });
+  // dock
+  ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fillRect(0, L.dockY, W, H - L.dockY);
+  ctx.strokeStyle="rgba(255,255,255,.15)"; ctx.beginPath(); ctx.moveTo(0,L.dockY); ctx.lineTo(W,L.dockY); ctx.stroke();
+  G.glasses.forEach((g,idx)=>{ const d = dockRect(idx), inPlay = G.group.includes(idx);
+    if(inPlay){ ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(255,255,255,.5)"; glassPath(d.x,d.y,d.w,d.h); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle="rgba(255,255,255,.7)"; ctx.font="700 11px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("▲", d.x+d.w/2, d.y+d.h/2); }
+    else drawGlass(d, g, false);
+    label(g.beer.short, d.sx+d.sw/2, d.y+d.h+5, d.sw-6, 11, null);
+    ctx.fillStyle = g.full?"#7ee787":"rgba(255,255,255,.65)"; ctx.font="600 10px system-ui"; ctx.textAlign="center"; ctx.textBaseline="top";
+    ctx.fillText(g.full?"FULL":`${Math.round(g.fill)}%`, d.sx+d.sw/2, d.y-11);
+  });
+  // toasts & banner
+  G.toasts.forEach((x,i)=>{ ctx.globalAlpha = Math.min(1, x.t*1.5); label(x.text, W/2, L.hud+10+i*40, W-40, 14, "rgba(0,0,0,.7)"); ctx.globalAlpha=1; });
+  if(G.banner){ ctx.globalAlpha=Math.min(1,G.banner.t); label(G.banner.text, W/2, H*0.32, W-50, 18, "rgba(224,164,0,.92)"); ctx.globalAlpha=1; }
+  if(!G.group.length && running){ ctx.globalAlpha=.8; label("Tap a glass in the rack to lift it ▼", W/2, L.laneY+L.gh/2-10, W-40, 14, null); ctx.globalAlpha=1; }
+}
+
+// ---------- MENUS ----------
+function hideAll(){ ["menu","how","pause","round","over"].forEach(id=>$(id).classList.add("hide")); }
+function pauseGame(){ if(!running) return; running=false; $("pause").classList.remove("hide"); }
+function resume(){ hideAll(); running=true; last=performance.now(); requestAnimationFrame(loop); }
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) pauseGame(); });
+$("resume").onclick = resume;
+$("quit").onclick = ()=>{ hideAll(); showMenu(); };
+$("nextRound").onclick = ()=>{ G.level++; startRound(); resume(); };
+$("again").onclick = newGame; $("toMenu").onclick = ()=>{ hideAll(); showMenu(); };
+$("howBtn").onclick = ()=>$("how").classList.remove("hide"); $("howClose").onclick = ()=>$("how").classList.add("hide");
+function optGroup(id, key, after){ const el=$(id); el.querySelectorAll(".opt").forEach(b=>{ b.classList.toggle("on", b.dataset.v===prefs[key]);
+  b.onclick=()=>{ prefs[key]=b.dataset.v; S.set("hopdrop-prefs",prefs); optGroup(id,key,after); after&&after(); }; }); }
+function showMenu(){
+  $("preset").innerHTML = PRESETS.map(p=>`<button class="opt" data-v="${p[0]}">${p[1]}</button>`).join("");
+  $("beerList").innerHTML = BEERS.map(b=>`<label><input type="checkbox" value="${b.id}" ${prefs.custom.includes(b.id)?"checked":""}> ${b.name}</label>`).join("");
+  $("beerList").onchange = ()=>{ const c=[...$("beerList").querySelectorAll("input:checked")].map(i=>i.value);
+    if(c.length>6){ alert("Max 6 glasses."); showMenu(); return; } prefs.custom=c; S.set("hopdrop-prefs",prefs); };
+  const upd = ()=>{ $("custom").classList.toggle("hide", prefs.preset!=="custom"); $("diffInfo").textContent = DIFF[prefs.diff].label;
+    $("best").textContent = Object.keys(best).length ? "Best: " + Object.entries(best).map(([k,v])=>`${k} ${v}`).join(" · ") : ""; };
+  optGroup("diff","diff",upd); optGroup("preset","preset",upd); optGroup("cats","cats",upd); upd();
+  $("menu").classList.remove("hide"); G = null; resize(); draw();
+}
+$("start").onclick = newGame;
+resize(); showMenu();
+</script>
+</body>
+</html>
