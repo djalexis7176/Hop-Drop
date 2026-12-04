@@ -1,20 +1,18 @@
-# NPBC Hop Drop: ver.6
+# NPBC Hop Drop: ver.7
 
-**Career mode, recipes & badges** (Dec 4, 2026)
+**Full pints & phases** (Dec 4, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.6
+## What's new in ver.7
 
-- Optional player name on the start page, used on your score history and your name-tag badge.
-- Career levels: Employee in Training → Part-Time Shift → Full-Time Shift → Manager → Brewer → Head Brewer → Cicerone, plus Free play.
-- Employee in Training (tutor mode): letters next to the glass show what it needs (Kr, Co ×3, Ci…) and tick off as you catch them; one glass at a time, tapping another glass swaps it in; no lives lost. Train on Hops, Grain & yeast, ABV & IBU and Flavors, then you're 'ready for experience mode'.
-- Recipes have amounts: each ingredient once, except the lead dry-hop of a DDH beer (2×) or TDH beer (3×).
-- Extra pours: in Training, Part-Time and Full-Time an extra falls through the glass ('Already in!'). No effect in Training, counts as a miss above it. From Manager up the glass foams over: partial (half) credit for that ingredient and not a perfect pour.
-- Perfect pours (exact recipe) glow gold with a ⭐; over-poured glasses show foam.
-- Score card explains over-pours, e.g. 'Hop-Fu! has Citra but you put it in 3× (recipe 2×). The extra Citra could have gone into Origins Fu'.
-- Badges for each level: Name Tag, Tip Jar Coin, First Dollar Tip, Keys to the Taproom, Mash Paddle, Golden Tap Handle, and the Cicerone Gold Medal for a perfect score on all 17 house beers.
-- Career tracking: how many times you've played and completed each level, and how many of each badge you've earned (Badges screen).
+- Score card glasses are now divided by recipe units and fill from the bottom. Caught = beer color, wrong catch = red, fell past = blue, never fell = clear. Get everything right and you see a full pint with a foam head (e.g. Freshie Mosaic 2/2 = a full glass; 1/2 = half full).
+- Over-pours foam over the rim of the score-card glass.
+- Every career level is now a series of phases with the SAME beers: Hops → Grain & yeast → ABV & IBU → Flavors → Everything mixed.
+- After each phase you choose: Next phase, Replay this phase, or End game & see the score card. Lose a phase and you can retry just that phase.
+- Clear the mixed phase to finish the level, then tap Next level to keep going with the same beers.
+- Difficulty climbs in small steps: Part-Time (no letters, 2 falling, 5 lives) → Full-Time (faster, 4 lives, decoys) → Manager (mixed phases, 3 falling, foam over-pours) → Brewer (2 big phases) → Head Brewer (one all-mixed phase, 4 falling, shuffled rack) → Cicerone (3 flights of everything). Each phase is a little faster than the last, and lives refill each phase.
+- Start page: 'Start at' lets you jump to any phase of the chosen level; cleared phases get a ✓.
 
 ## Files in this folder
 
@@ -35,7 +33,17 @@ Saved scores and settings live in your phone's browser and carry over between ve
 
 ## Version history
 
-### ver.6: Career mode, recipes & badges (Dec 4, 2026)  ← current
+### ver.7: Full pints & phases (Dec 4, 2026)  ← current
+
+- Score card glasses are now divided by recipe units and fill from the bottom. Caught = beer color, wrong catch = red, fell past = blue, never fell = clear. Get everything right and you see a full pint with a foam head (e.g. Freshie Mosaic 2/2 = a full glass; 1/2 = half full).
+- Over-pours foam over the rim of the score-card glass.
+- Every career level is now a series of phases with the SAME beers: Hops → Grain & yeast → ABV & IBU → Flavors → Everything mixed.
+- After each phase you choose: Next phase, Replay this phase, or End game & see the score card. Lose a phase and you can retry just that phase.
+- Clear the mixed phase to finish the level, then tap Next level to keep going with the same beers.
+- Difficulty climbs in small steps: Part-Time (no letters, 2 falling, 5 lives) → Full-Time (faster, 4 lives, decoys) → Manager (mixed phases, 3 falling, foam over-pours) → Brewer (2 big phases) → Head Brewer (one all-mixed phase, 4 falling, shuffled rack) → Cicerone (3 flights of everything). Each phase is a little faster than the last, and lives refill each phase.
+- Start page: 'Start at' lets you jump to any phase of the chosen level; cleared phases get a ✓.
+
+### ver.6: Career mode, recipes & badges (Dec 4, 2026)
 
 - Optional player name on the start page, used on your score history and your name-tag badge.
 - Career levels: Employee in Training → Part-Time Shift → Full-Time Shift → Manager → Brewer → Head Brewer → Cicerone, plus Free play.
