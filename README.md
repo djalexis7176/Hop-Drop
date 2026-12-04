@@ -1,18 +1,18 @@
-# NPBC Hop Drop: ver.7
+# NPBC Hop Drop: ver.8
 
-**Full pints & phases** (Dec 4, 2026)
+**Tap to drop, skips & welcome back** (Dec 4, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.7
+## What's new in ver.8
 
-- Score card glasses are now divided by recipe units and fill from the bottom. Caught = beer color, wrong catch = red, fell past = blue, never fell = clear. Get everything right and you see a full pint with a foam head (e.g. Freshie Mosaic 2/2 = a full glass; 1/2 = half full).
-- Over-pours foam over the rim of the score-card glass.
-- Every career level is now a series of phases with the SAME beers: Hops → Grain & yeast → ABV & IBU → Flavors → Everything mixed.
-- After each phase you choose: Next phase, Replay this phase, or End game & see the score card. Lose a phase and you can retry just that phase.
-- Clear the mixed phase to finish the level, then tap Next level to keep going with the same beers.
-- Difficulty climbs in small steps: Part-Time (no letters, 2 falling, 5 lives) → Full-Time (faster, 4 lives, decoys) → Manager (mixed phases, 3 falling, foam over-pours) → Brewer (2 big phases) → Head Brewer (one all-mixed phase, 4 falling, shuffled rack) → Cicerone (3 flights of everything). Each phase is a little faster than the last, and lives refill each phase.
-- Start page: 'Start at' lets you jump to any phase of the chosen level; cleared phases get a ✓.
+- Tap any falling ingredient to drop it fast. No more waiting for it to drift all the way down. It still has to land in the right glass.
+- Skip ahead: Training → Part-Time, and Part-Time → Full-Time. Skip before a game (start page), during one (pause menu or between phases), or after one (score card). That's the last skip: Manager and up must be earned, or picked on the start page.
+- Skipped levels don't earn a badge. The skip is logged on your record.
+- Badges: tap “I earned this before” to mark a badge you earned in an earlier game or on another device. Tap again to undo.
+- Welcome back: the start page remembers you and shows your total level points, badges and last game, with a one-tap Continue (same beers, the next phase or next level you haven't cleared).
+- Level points: every game's score now adds up, per level and in total, shown on the start page and the badges page. Replay finished levels to earn badges again and build points.
+- Scores → Save my progress to file now backs up badges, level points and progress along with every game. Loading a file merges it and never lowers what you've earned.
 
 ## Files in this folder
 
@@ -29,11 +29,31 @@ A phone game for learning the North Park Beer Co. tap list: catch each falling i
 2. In the `hop-drop` repo: **Add file → Upload files**, add every file from inside the folder (not the folder itself), and commit.
 3. Wait 1–2 minutes for Pages to rebuild, refresh the game, and check the version on the start page.
 
-Saved scores and settings live in your phone's browser and carry over between versions. Use **Scores → Save scores to file** to back them up.
+Saved scores, badges, level points and progress live in your phone's browser and carry over between versions. Use **Scores → Save my progress to file** to back them up.
+
+## Roadmap: remembering players over time
+
+Long-term memory is being added in small steps so nothing breaks:
+
+- **Step 1 (ver.8, done):** this device remembers your name, badges (earned and "earned before"), total and per-level points, skips, and your last game, with Welcome back + Continue. One file backs it all up and merges on another device.
+- **Step 2:** player profiles. More than one player on the same phone, with a switcher on the start page.
+- **Step 3:** points ranks and a progress page (points over time, badge counts, best phase per level).
+- **Step 4:** automatic sync between devices. This needs a small online service (for example a free cloud database or a private GitHub Gist), so it's a bigger step.
+- **Later (noted only):** compare scores or compete with other players.
 
 ## Version history
 
-### ver.7: Full pints & phases (Dec 4, 2026)  ← current
+### ver.8: Tap to drop, skips & welcome back (Dec 4, 2026)  ← current
+
+- Tap any falling ingredient to drop it fast. No more waiting for it to drift all the way down. It still has to land in the right glass.
+- Skip ahead: Training → Part-Time, and Part-Time → Full-Time. Skip before a game (start page), during one (pause menu or between phases), or after one (score card). That's the last skip: Manager and up must be earned, or picked on the start page.
+- Skipped levels don't earn a badge. The skip is logged on your record.
+- Badges: tap “I earned this before” to mark a badge you earned in an earlier game or on another device. Tap again to undo.
+- Welcome back: the start page remembers you and shows your total level points, badges and last game, with a one-tap Continue (same beers, the next phase or next level you haven't cleared).
+- Level points: every game's score now adds up, per level and in total, shown on the start page and the badges page. Replay finished levels to earn badges again and build points.
+- Scores → Save my progress to file now backs up badges, level points and progress along with every game. Loading a file merges it and never lowers what you've earned.
+
+### ver.7: Full pints & phases (Dec 4, 2026)
 
 - Score card glasses are now divided by recipe units and fill from the bottom. Caught = beer color, wrong catch = red, fell past = blue, never fell = clear. Get everything right and you see a full pint with a foam head (e.g. Freshie Mosaic 2/2 = a full glass; 1/2 = half full).
 - Over-pours foam over the rim of the score-card glass.
