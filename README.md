@@ -1,18 +1,19 @@
-# NPBC Hop Drop: ver.8
+# NPBC Hop Drop: ver.9
 
-**Tap to drop, skips & welcome back** (Dec 4, 2026)
+**Pick your taproom** (Dec 5, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.8
+## What's new in ver.9
 
-- Tap any falling ingredient to drop it fast. No more waiting for it to drift all the way down. It still has to land in the right glass.
-- Skip ahead: Training → Part-Time, and Part-Time → Full-Time. Skip before a game (start page), during one (pause menu or between phases), or after one (score card). That's the last skip: Manager and up must be earned, or picked on the start page.
-- Skipped levels don't earn a badge. The skip is logged on your record.
-- Badges: tap “I earned this before” to mark a badge you earned in an earlier game or on another device. Tap again to undo.
-- Welcome back: the start page remembers you and shows your total level points, badges and last game, with a one-tap Continue (same beers, the next phase or next level you haven't cleared).
-- Level points: every game's score now adds up, per level and in total, shown on the start page and the badges page. Replay finished levels to earn badges again and build points.
-- Scores → Save my progress to file now backs up badges, level points and progress along with every game. Loading a file merges it and never lowers what you've earned.
+- 📍 Location on the start page: Crown Point, North Park or All locations (Bankers Hill coming soon). The game uses only the house beers poured there, and your choice is remembered until you change it.
+- Crown Point: 13 house beers – Hop-Fu!, Origins of Fu!, Fu! Express, Freshie Fresh, Interpretive Dance, TDH Geometric Galaxy, TDH Aroma Constrictor, Keen On Peacharine, Birdie To Bogey, Shared Detour, NP Dunkel, Dublin Phenix and Dark Side of the Fu!. North Park: the same 17 as before. All locations: 18.
+- New beer: Keen On Peacharine (Crown Point) – TDH hazy DIPA, 8.5%, hops Citra (3×, the lead dry-hop), Nelson Sauvin, Peacharine and Rakau; flavors peach, stone fruit and gummy bears. It's in the Hazies group.
+- Beer groups, decoys, Random and Pick my own all follow your location. Cicerone is now every house beer at your location, split into 3 even flights.
+- One career for every location: badges, level points and progress carry over when you switch.
+- Score history and Welcome back show the location of each game; Continue returns to that location. Older games count as North Park.
+- Grain & yeast are now labelled 'typical for style': NPBC publishes hops, ABV and IBU but not its malt or yeast.
+- Beer data now matches the NPBC Study Cards app (website tap lists Dec 4 + in-store photos Dec 5); the build checks hops, ABV, IBU and locations against it.
 
 ## Files in this folder
 
@@ -43,7 +44,7 @@ Long-term memory is being added in small steps so nothing breaks:
 
 ## Version history
 
-### ver.8: Tap to drop, skips & welcome back (Dec 4, 2026)  ← current
+### ver.8: Tap to drop, skips & welcome back (Dec 4, 2026)
 
 - Tap any falling ingredient to drop it fast. No more waiting for it to drift all the way down. It still has to land in the right glass.
 - Skip ahead: Training → Part-Time, and Part-Time → Full-Time. Skip before a game (start page), during one (pause menu or between phases), or after one (score card). That's the last skip: Manager and up must be earned, or picked on the start page.
@@ -52,6 +53,17 @@ Long-term memory is being added in small steps so nothing breaks:
 - Welcome back: the start page remembers you and shows your total level points, badges and last game, with a one-tap Continue (same beers, the next phase or next level you haven't cleared).
 - Level points: every game's score now adds up, per level and in total, shown on the start page and the badges page. Replay finished levels to earn badges again and build points.
 - Scores → Save my progress to file now backs up badges, level points and progress along with every game. Loading a file merges it and never lowers what you've earned.
+
+### ver.9: Pick your taproom (Dec 5, 2026)  ← current
+
+- 📍 Location on the start page: Crown Point, North Park or All locations (Bankers Hill coming soon). The game uses only the house beers poured there, and your choice is remembered until you change it.
+- Crown Point: 13 house beers – Hop-Fu!, Origins of Fu!, Fu! Express, Freshie Fresh, Interpretive Dance, TDH Geometric Galaxy, TDH Aroma Constrictor, Keen On Peacharine, Birdie To Bogey, Shared Detour, NP Dunkel, Dublin Phenix and Dark Side of the Fu!. North Park: the same 17 as before. All locations: 18.
+- New beer: Keen On Peacharine (Crown Point) – TDH hazy DIPA, 8.5%, hops Citra (3×, the lead dry-hop), Nelson Sauvin, Peacharine and Rakau; flavors peach, stone fruit and gummy bears. It's in the Hazies group.
+- Beer groups, decoys, Random and Pick my own all follow your location. Cicerone is now every house beer at your location, split into 3 even flights.
+- One career for every location: badges, level points and progress carry over when you switch.
+- Score history and Welcome back show the location of each game; Continue returns to that location. Older games count as North Park.
+- Grain & yeast are now labelled 'typical for style': NPBC publishes hops, ABV and IBU but not its malt or yeast.
+- Beer data now matches the NPBC Study Cards app (website tap lists Dec 4 + in-store photos Dec 5); the build checks hops, ABV, IBU and locations against it.
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
@@ -117,4 +129,4 @@ Long-term memory is being added in small steps so nothing breaks:
 - 'Learn from the cracks' list at the end of a game.
 
 ---
-Data: hops, ABV, IBU and flavors from NPBC's North Park tap list (Dec 2, 2026). Grain & yeast are typical for each style, not NPBC's published recipes.
+Data: hops, ABV, IBU and flavors from NPBC's tap lists for North Park and Crown Point (northparkbeerco.com, Dec 4, 2026, plus in-store photos, Dec 5). Grain & yeast are typical for each style; NPBC doesn't publish its malt or yeast.
