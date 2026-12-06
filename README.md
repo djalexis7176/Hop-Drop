@@ -1,19 +1,17 @@
-# NPBC Hop Drop: ver.9
+# NPBC Hop Drop: ver.10
 
-**Pick your taproom** (Dec 5, 2026)
+**Layered glasses** (Dec 5, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.9
+## What's new in ver.10
 
-- 📍 Location on the start page: Crown Point, North Park or All locations (Bankers Hill coming soon). The game uses only the house beers poured there, and your choice is remembered until you change it.
-- Crown Point: 13 house beers – Hop-Fu!, Origins of Fu!, Fu! Express, Freshie Fresh, Interpretive Dance, TDH Geometric Galaxy, TDH Aroma Constrictor, Keen On Peacharine, Birdie To Bogey, Shared Detour, NP Dunkel, Dublin Phenix and Dark Side of the Fu!. North Park: the same 17 as before. All locations: 18.
-- New beer: Keen On Peacharine (Crown Point) – TDH hazy DIPA, 8.5%, hops Citra (3×, the lead dry-hop), Nelson Sauvin, Peacharine and Rakau; flavors peach, stone fruit and gummy bears. It's in the Hazies group.
-- Beer groups, decoys, Random and Pick my own all follow your location. Cicerone is now every house beer at your location, split into 3 even flights.
-- One career for every location: badges, level points and progress carry over when you switch.
-- Score history and Welcome back show the location of each game; Continue returns to that location. Older games count as North Park.
-- Grain & yeast are now labelled 'typical for style': NPBC publishes hops, ABV and IBU but not its malt or yeast.
-- Beer data now matches the NPBC Study Cards app (website tap lists Dec 4 + in-store photos Dec 5); the build checks hops, ABV, IBU and locations against it.
+- Full-Time, Manager, Brewer and Head Brewer: every ingredient you catch now stacks inside the glass as its own layer, in the order you caught it, with horizontal lines between layers.
+- Each layer has a short tag: hops Ci (Citra), Co (Columbus), Mo (Mosaic), Ns (Nelson Sauvin)…; grain & yeast 2R (2-row), Pils, Oat, Wht, LA3 (London Ale III)…; ABV like 7.5%; IBU like 65i; flavors as their emoji (🍋 🌲 🫐).
+- A lead dry-hop caught 3 times shows 3 Ci layers, so a full glass shows exactly what's in it and how many of each.
+- The tags only show what you've caught, not what's missing: you still need to know the recipe and the amounts. Faint lines above the beer mark how many layers are left.
+- When a glass holds many ingredients, the layers split into 2–4 tags side by side so the letters stay readable.
+- Training keeps its checklist letters; Part-Time and Cicerone stay letter-free; the rack glasses at the bottom stay plain.
 
 ## Files in this folder
 
@@ -54,7 +52,7 @@ Long-term memory is being added in small steps so nothing breaks:
 - Level points: every game's score now adds up, per level and in total, shown on the start page and the badges page. Replay finished levels to earn badges again and build points.
 - Scores → Save my progress to file now backs up badges, level points and progress along with every game. Loading a file merges it and never lowers what you've earned.
 
-### ver.9: Pick your taproom (Dec 5, 2026)  ← current
+### ver.9: Pick your taproom (Dec 5, 2026)
 
 - 📍 Location on the start page: Crown Point, North Park or All locations (Bankers Hill coming soon). The game uses only the house beers poured there, and your choice is remembered until you change it.
 - Crown Point: 13 house beers – Hop-Fu!, Origins of Fu!, Fu! Express, Freshie Fresh, Interpretive Dance, TDH Geometric Galaxy, TDH Aroma Constrictor, Keen On Peacharine, Birdie To Bogey, Shared Detour, NP Dunkel, Dublin Phenix and Dark Side of the Fu!. North Park: the same 17 as before. All locations: 18.
@@ -64,6 +62,15 @@ Long-term memory is being added in small steps so nothing breaks:
 - Score history and Welcome back show the location of each game; Continue returns to that location. Older games count as North Park.
 - Grain & yeast are now labelled 'typical for style': NPBC publishes hops, ABV and IBU but not its malt or yeast.
 - Beer data now matches the NPBC Study Cards app (website tap lists Dec 4 + in-store photos Dec 5); the build checks hops, ABV, IBU and locations against it.
+
+### ver.10: Layered glasses (Dec 5, 2026)  ← current
+
+- Full-Time, Manager, Brewer and Head Brewer: every ingredient you catch now stacks inside the glass as its own layer, in the order you caught it, with horizontal lines between layers.
+- Each layer has a short tag: hops Ci (Citra), Co (Columbus), Mo (Mosaic), Ns (Nelson Sauvin)…; grain & yeast 2R (2-row), Pils, Oat, Wht, LA3 (London Ale III)…; ABV like 7.5%; IBU like 65i; flavors as their emoji (🍋 🌲 🫐).
+- A lead dry-hop caught 3 times shows 3 Ci layers, so a full glass shows exactly what's in it and how many of each.
+- The tags only show what you've caught, not what's missing: you still need to know the recipe and the amounts. Faint lines above the beer mark how many layers are left.
+- When a glass holds many ingredients, the layers split into 2–4 tags side by side so the letters stay readable.
+- Training keeps its checklist letters; Part-Time and Cicerone stay letter-free; the rack glasses at the bottom stay plain.
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
