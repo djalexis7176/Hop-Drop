@@ -1,17 +1,17 @@
-# NPBC Hop Drop: ver.10
+# NPBC Hop Drop: ver.11
 
-**Layered glasses** (Dec 5, 2026)
+**Export beer cards** (Dec 11, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.10
+## What's new in ver.11
 
-- Full-Time, Manager, Brewer and Head Brewer: every ingredient you catch now stacks inside the glass as its own layer, in the order you caught it, with horizontal lines between layers.
-- Each layer has a short tag: hops Ci (Citra), Co (Columbus), Mo (Mosaic), Ns (Nelson Sauvin)…; grain & yeast 2R (2-row), Pils, Oat, Wht, LA3 (London Ale III)…; ABV like 7.5%; IBU like 65i; flavors as their emoji (🍋 🌲 🫐).
-- A lead dry-hop caught 3 times shows 3 Ci layers, so a full glass shows exactly what's in it and how many of each.
-- The tags only show what you've caught, not what's missing: you still need to know the recipe and the amounts. Faint lines above the beer mark how many layers are left.
-- When a glass holds many ingredients, the layers split into 2–4 tags side by side so the letters stay readable.
-- Training keeps its checklist letters; Part-Time and Cicerone stay letter-free; the rack glasses at the bottom stay plain.
+- New button on the start page under 📍 Location: Export beer cards (glass diagrams). It makes one document with a card for every house beer at your chosen location.
+- Each card shows the beer's full glass, every ingredient stacked as a layer from the bottom: grain & yeast → hops → ABV → IBU → flavors on top, each group starting on its own row with a thick line between groups, and a colored tab on each layer.
+- The lead dry-hop appears 2× (DDH) or 3× (TDH), so the layers add up to everything the glass needs in the Everything phase.
+- Beside each glass is a key: every tag spelled out (Ci = Citra, LA3 = London Ale III Yeast, 🍑 = Peach…) by group, with the lead dry-hop marked ×2 or ×3.
+- Download document saves an HTML file that opens in any browser; Print / Save PDF opens the print dialog so you can print or save a PDF.
+- Cards stay whole when printed, 2 per page (Crown Point = 7 pages).
 
 ## Files in this folder
 
@@ -63,7 +63,7 @@ Long-term memory is being added in small steps so nothing breaks:
 - Grain & yeast are now labelled 'typical for style': NPBC publishes hops, ABV and IBU but not its malt or yeast.
 - Beer data now matches the NPBC Study Cards app (website tap lists Dec 4 + in-store photos Dec 5); the build checks hops, ABV, IBU and locations against it.
 
-### ver.10: Layered glasses (Dec 5, 2026)  ← current
+### ver.10: Layered glasses (Dec 5, 2026)
 
 - Full-Time, Manager, Brewer and Head Brewer: every ingredient you catch now stacks inside the glass as its own layer, in the order you caught it, with horizontal lines between layers.
 - Each layer has a short tag: hops Ci (Citra), Co (Columbus), Mo (Mosaic), Ns (Nelson Sauvin)…; grain & yeast 2R (2-row), Pils, Oat, Wht, LA3 (London Ale III)…; ABV like 7.5%; IBU like 65i; flavors as their emoji (🍋 🌲 🫐).
@@ -71,6 +71,15 @@ Long-term memory is being added in small steps so nothing breaks:
 - The tags only show what you've caught, not what's missing: you still need to know the recipe and the amounts. Faint lines above the beer mark how many layers are left.
 - When a glass holds many ingredients, the layers split into 2–4 tags side by side so the letters stay readable.
 - Training keeps its checklist letters; Part-Time and Cicerone stay letter-free; the rack glasses at the bottom stay plain.
+
+### ver.11: Export beer cards (Dec 11, 2026)  ← current
+
+- New button on the start page under 📍 Location: Export beer cards (glass diagrams). It makes one document with a card for every house beer at your chosen location.
+- Each card shows the beer's full glass, every ingredient stacked as a layer from the bottom: grain & yeast → hops → ABV → IBU → flavors on top, each group starting on its own row with a thick line between groups, and a colored tab on each layer.
+- The lead dry-hop appears 2× (DDH) or 3× (TDH), so the layers add up to everything the glass needs in the Everything phase.
+- Beside each glass is a key: every tag spelled out (Ci = Citra, LA3 = London Ale III Yeast, 🍑 = Peach…) by group, with the lead dry-hop marked ×2 or ×3.
+- Download document saves an HTML file that opens in any browser; Print / Save PDF opens the print dialog so you can print or save a PDF.
+- Cards stay whole when printed, 2 per page (Crown Point = 7 pages).
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
