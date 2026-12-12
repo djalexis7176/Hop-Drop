@@ -1,16 +1,15 @@
-# NPBC Hop Drop: ver.12
+# NPBC Hop Drop: ver.13
 
-**Flavor sources + sticky menu buttons** (Dec 12, 2026)
+**Unofficial-app note** (Dec 12, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.12
+> Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
 
-- Fixed: 'Show beers in this game' drew every glass full with 'undefined%' and no flavors. (The ver.11 export had replaced the drawing code by accident.) The glasses show each beer's ingredients and flavor icons again.
-- New: every flavor now says where it comes from, e.g. 🫐 Blueberry (Mosaic hop), 🍋 Lemon (Citra hop), 🍑 Peach (Galaxy hop + London Ale III yeast), ☕ Roast (roasted barley).
-- The flavor sources are under every glass on the score card, on 'Beers in this game', and in the exported beer cards.
-- Sources follow each hop's usual flavors (the same hop descriptions as the Study Cards Hops tab) and the malt or yeast for the style. NPBC doesn't say which ingredient gives each note; a few notes say 'hop blend' where no single hop is known for that flavor.
-- New: a small button bar is locked at the top of the score card, Beers in this game, How to play, What's new, Scores and Badges. It has the same buttons as the bottom of each page (← Score card / 🍺 Beers in game, Next ▶︎, Retry, Play again, 💾, Menu, ✕ Close) plus ⬆︎ back to top, so you don't have to scroll to the bottom to move on.
+## What's new in ver.13
+
+- The start page now has a short note: Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
+- The same note is in How to play and at the end of exported beer cards.
 
 ## Files in this folder
 
@@ -80,13 +79,18 @@ Long-term memory is being added in small steps so nothing breaks:
 - Download document saves an HTML file that opens in any browser; Print / Save PDF opens the print dialog so you can print or save a PDF.
 - Cards stay whole when printed, 2 per page (Crown Point = 7 pages).
 
-### ver.12: Flavor sources + sticky menu buttons (Dec 12, 2026)  ← current
+### ver.12: Flavor sources + sticky menu buttons (Dec 12, 2026)
 
 - Fixed: 'Show beers in this game' drew every glass full with 'undefined%' and no flavors. (The ver.11 export had replaced the drawing code by accident.) The glasses show each beer's ingredients and flavor icons again.
 - New: every flavor now says where it comes from, e.g. 🫐 Blueberry (Mosaic hop), 🍋 Lemon (Citra hop), 🍑 Peach (Galaxy hop + London Ale III yeast), ☕ Roast (roasted barley).
 - The flavor sources are under every glass on the score card, on 'Beers in this game', and in the exported beer cards.
 - Sources follow each hop's usual flavors (the same hop descriptions as the Study Cards Hops tab) and the malt or yeast for the style. NPBC doesn't say which ingredient gives each note; a few notes say 'hop blend' where no single hop is known for that flavor.
 - New: a small button bar is locked at the top of the score card, Beers in this game, How to play, What's new, Scores and Badges. It has the same buttons as the bottom of each page (← Score card / 🍺 Beers in game, Next ▶︎, Retry, Play again, 💾, Menu, ✕ Close) plus ⬆︎ back to top, so you don't have to scroll to the bottom to move on.
+
+### ver.13: Unofficial-app note (Dec 12, 2026)  ← current
+
+- The start page now has a short note: Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
+- The same note is in How to play and at the end of exported beer cards.
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
