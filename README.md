@@ -1,15 +1,19 @@
-# NPBC Hop Drop: ver.13
+# NPBC Hop Drop: ver.14
 
-**Unofficial-app note** (Dec 12, 2026)
+**Part-Time layers + clearer mistakes** (Dec 12, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
 > Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
 
-## What's new in ver.13
+## What's new in ver.14
 
-- The start page now has a short note: Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
-- The same note is in How to play and at the end of exported beer cards.
+- Part-Time Shift now fills the glass with lettered layers as you catch ingredients (Ci, Co, 2R, 7.5%, 🍋…), the same as Full-Time and up. You still have to know what's missing.
+- Wrong catches now show a bigger red message explaining why it was wrong and where that ingredient belongs, e.g. 'Lemon is not in Freshie, but it is in Hop-Fu!, Birdie'.
+- The message stays fully visible for about 5 seconds, then fades away over about 1.5 seconds.
+- Two mistakes in a row: if the first message is still fully visible, the new one replaces it. If the first is already fading, the new one appears on top and the old one keeps fading underneath.
+- On every level except Cicerone (the final exam only shows a short '💥 Crack!' and explains everything on the score card). Training uses the same message instead of the short toast.
+- The message pauses with the game.
 
 ## Files in this folder
 
@@ -87,10 +91,19 @@ Long-term memory is being added in small steps so nothing breaks:
 - Sources follow each hop's usual flavors (the same hop descriptions as the Study Cards Hops tab) and the malt or yeast for the style. NPBC doesn't say which ingredient gives each note; a few notes say 'hop blend' where no single hop is known for that flavor.
 - New: a small button bar is locked at the top of the score card, Beers in this game, How to play, What's new, Scores and Badges. It has the same buttons as the bottom of each page (← Score card / 🍺 Beers in game, Next ▶︎, Retry, Play again, 💾, Menu, ✕ Close) plus ⬆︎ back to top, so you don't have to scroll to the bottom to move on.
 
-### ver.13: Unofficial-app note (Dec 12, 2026)  ← current
+### ver.13: Unofficial-app note (Dec 12, 2026)
 
 - The start page now has a short note: Not affiliated with North Park Beer Co. This is an unofficial app for educational and entertainment purposes only. It uses NPBC's publicly available information, with placeholders where information is unknown. Nothing is guaranteed to be accurate.
 - The same note is in How to play and at the end of exported beer cards.
+
+### ver.14: Part-Time layers + clearer mistakes (Dec 12, 2026)  ← current
+
+- Part-Time Shift now fills the glass with lettered layers as you catch ingredients (Ci, Co, 2R, 7.5%, 🍋…), the same as Full-Time and up. You still have to know what's missing.
+- Wrong catches now show a bigger red message explaining why it was wrong and where that ingredient belongs, e.g. 'Lemon is not in Freshie, but it is in Hop-Fu!, Birdie'.
+- The message stays fully visible for about 5 seconds, then fades away over about 1.5 seconds.
+- Two mistakes in a row: if the first message is still fully visible, the new one replaces it. If the first is already fading, the new one appears on top and the old one keeps fading underneath.
+- On every level except Cicerone (the final exam only shows a short '💥 Crack!' and explains everything on the score card). Training uses the same message instead of the short toast.
+- The message pauses with the game.
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
