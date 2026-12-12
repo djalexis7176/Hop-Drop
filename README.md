@@ -1,17 +1,16 @@
-# NPBC Hop Drop: ver.11
+# NPBC Hop Drop: ver.12
 
-**Export beer cards** (Dec 11, 2026)
+**Flavor sources + sticky menu buttons** (Dec 12, 2026)
 
 A phone game for learning the North Park Beer Co. tap list: catch each falling ingredient (hops, grain & yeast, ABV, IBU, flavors) in the right glass.
 
-## What's new in ver.11
+## What's new in ver.12
 
-- New button on the start page under 📍 Location: Export beer cards (glass diagrams). It makes one document with a card for every house beer at your chosen location.
-- Each card shows the beer's full glass, every ingredient stacked as a layer from the bottom: grain & yeast → hops → ABV → IBU → flavors on top, each group starting on its own row with a thick line between groups, and a colored tab on each layer.
-- The lead dry-hop appears 2× (DDH) or 3× (TDH), so the layers add up to everything the glass needs in the Everything phase.
-- Beside each glass is a key: every tag spelled out (Ci = Citra, LA3 = London Ale III Yeast, 🍑 = Peach…) by group, with the lead dry-hop marked ×2 or ×3.
-- Download document saves an HTML file that opens in any browser; Print / Save PDF opens the print dialog so you can print or save a PDF.
-- Cards stay whole when printed, 2 per page (Crown Point = 7 pages).
+- Fixed: 'Show beers in this game' drew every glass full with 'undefined%' and no flavors. (The ver.11 export had replaced the drawing code by accident.) The glasses show each beer's ingredients and flavor icons again.
+- New: every flavor now says where it comes from, e.g. 🫐 Blueberry (Mosaic hop), 🍋 Lemon (Citra hop), 🍑 Peach (Galaxy hop + London Ale III yeast), ☕ Roast (roasted barley).
+- The flavor sources are under every glass on the score card, on 'Beers in this game', and in the exported beer cards.
+- Sources follow each hop's usual flavors (the same hop descriptions as the Study Cards Hops tab) and the malt or yeast for the style. NPBC doesn't say which ingredient gives each note; a few notes say 'hop blend' where no single hop is known for that flavor.
+- New: a small button bar is locked at the top of the score card, Beers in this game, How to play, What's new, Scores and Badges. It has the same buttons as the bottom of each page (← Score card / 🍺 Beers in game, Next ▶︎, Retry, Play again, 💾, Menu, ✕ Close) plus ⬆︎ back to top, so you don't have to scroll to the bottom to move on.
 
 ## Files in this folder
 
@@ -72,7 +71,7 @@ Long-term memory is being added in small steps so nothing breaks:
 - When a glass holds many ingredients, the layers split into 2–4 tags side by side so the letters stay readable.
 - Training keeps its checklist letters; Part-Time and Cicerone stay letter-free; the rack glasses at the bottom stay plain.
 
-### ver.11: Export beer cards (Dec 11, 2026)  ← current
+### ver.11: Export beer cards (Dec 11, 2026)
 
 - New button on the start page under 📍 Location: Export beer cards (glass diagrams). It makes one document with a card for every house beer at your chosen location.
 - Each card shows the beer's full glass, every ingredient stacked as a layer from the bottom: grain & yeast → hops → ABV → IBU → flavors on top, each group starting on its own row with a thick line between groups, and a colored tab on each layer.
@@ -80,6 +79,14 @@ Long-term memory is being added in small steps so nothing breaks:
 - Beside each glass is a key: every tag spelled out (Ci = Citra, LA3 = London Ale III Yeast, 🍑 = Peach…) by group, with the lead dry-hop marked ×2 or ×3.
 - Download document saves an HTML file that opens in any browser; Print / Save PDF opens the print dialog so you can print or save a PDF.
 - Cards stay whole when printed, 2 per page (Crown Point = 7 pages).
+
+### ver.12: Flavor sources + sticky menu buttons (Dec 12, 2026)  ← current
+
+- Fixed: 'Show beers in this game' drew every glass full with 'undefined%' and no flavors. (The ver.11 export had replaced the drawing code by accident.) The glasses show each beer's ingredients and flavor icons again.
+- New: every flavor now says where it comes from, e.g. 🫐 Blueberry (Mosaic hop), 🍋 Lemon (Citra hop), 🍑 Peach (Galaxy hop + London Ale III yeast), ☕ Roast (roasted barley).
+- The flavor sources are under every glass on the score card, on 'Beers in this game', and in the exported beer cards.
+- Sources follow each hop's usual flavors (the same hop descriptions as the Study Cards Hops tab) and the malt or yeast for the style. NPBC doesn't say which ingredient gives each note; a few notes say 'hop blend' where no single hop is known for that flavor.
+- New: a small button bar is locked at the top of the score card, Beers in this game, How to play, What's new, Scores and Badges. It has the same buttons as the bottom of each page (← Score card / 🍺 Beers in game, Next ▶︎, Retry, Play again, 💾, Menu, ✕ Close) plus ⬆︎ back to top, so you don't have to scroll to the bottom to move on.
 
 ### ver.7: Full pints & phases (Dec 4, 2026)
 
